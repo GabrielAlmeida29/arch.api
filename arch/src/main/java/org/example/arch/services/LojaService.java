@@ -1,10 +1,9 @@
 package org.example.arch.services;
 
 import lombok.AllArgsConstructor;
-import org.example.arch.dtos.service.LojaRequest;
-import org.example.arch.dtos.service.LojaResponse;
-import org.example.arch.dtos.service.LojaUpdateRequest;
-import org.example.arch.entities.Contrato;
+import org.example.arch.dtos.loja.LojaRequest;
+import org.example.arch.dtos.loja.LojaResponse;
+import org.example.arch.dtos.loja.LojaUpdateRequest;
 import org.example.arch.entities.Loja;
 import org.example.arch.mappers.LojaMapper;
 import org.example.arch.repositories.LojaRepository;

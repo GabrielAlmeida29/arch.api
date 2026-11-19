@@ -1,13 +1,9 @@
 package org.example.arch.controllers;
 
 import lombok.RequiredArgsConstructor;
-import org.example.arch.dtos.contrato.ContratoRequest;
-import org.example.arch.dtos.contrato.ContratoResponse;
-import org.example.arch.dtos.contrato.ContratoUpdateRequest;
-import org.example.arch.dtos.service.LojaRequest;
-import org.example.arch.dtos.service.LojaResponse;
-import org.example.arch.dtos.service.LojaUpdateRequest;
-import org.example.arch.services.ContratoService;
+import org.example.arch.dtos.loja.LojaRequest;
+import org.example.arch.dtos.loja.LojaResponse;
+import org.example.arch.dtos.loja.LojaUpdateRequest;
 import org.example.arch.services.LojaService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

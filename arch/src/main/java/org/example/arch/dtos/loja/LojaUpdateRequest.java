@@ -1,13 +1,9 @@
-package org.example.arch.dtos.service;
+package org.example.arch.dtos.loja;
 
 import lombok.Getter;
 import lombok.Setter;
 import org.example.arch.entities.*;
-import org.example.arch.enums.ContratoStatus;
 
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter

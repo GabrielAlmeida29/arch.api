@@ -1,6 +1,5 @@
-package org.example.arch.dtos.service;
+package org.example.arch.dtos.loja;
 
-import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 import org.example.arch.entities.Contrato;
@@ -10,8 +9,7 @@ import java.util.List;
 
 @Getter
 @Setter
-public class LojaResponse {
-    private long id;
+public class LojaRequest {
     private String nome;
     private String cnpj;
     private String email;
