@@ -40,6 +40,7 @@ public class ContratoController {
     public ResponseEntity<List<ContratoResponse>> buscarTodos(){
         return ResponseEntity.ok(service.buscarTodos());
     }
+
     @GetMapping("/{id}")
     public ResponseEntity<ContratoResponse> buscarPorId(@PathVariable Long id){
         return  ResponseEntity.ok(service.buscarPorId(id));

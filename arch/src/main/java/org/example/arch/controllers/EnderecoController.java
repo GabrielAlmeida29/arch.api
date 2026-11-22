@@ -10,6 +10,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @Controller
 @RequestMapping("/enderecos")
 @RequiredArgsConstructor
@@ -29,5 +31,20 @@ public class EnderecoController {
         return ResponseEntity.ok().build();
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> excluir(@PathVariable Long id){
+        service.excluir(id);
+        return ResponseEntity.ok().build();
+    }
+
+    @GetMapping
+    public ResponseEntity<List<EnderecoResponse>> buscarTodos(){
+        return ResponseEntity.ok(service.buscarTodos());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<EnderecoResponse> buscarPorId(@PathVariable Long id){
+        return ResponseEntity.ok(service.buscarPorId(id));
+    }
 
 }
