@@ -32,7 +32,7 @@ public class LojaController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id){
         service.excluir(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping
@@ -42,7 +42,7 @@ public class LojaController {
 
     @GetMapping("/{id}")
     public ResponseEntity<LojaResponse> buscarPorId(@PathVariable Long id){
-        return  ResponseEntity.ok(service.buscarPorId(id));
+        return ResponseEntity.ok(service.buscarPorId(id));
     }
 
 }

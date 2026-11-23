@@ -4,10 +4,8 @@ import lombok.RequiredArgsConstructor;
 import org.example.arch.dtos.endereco.EnderecoRequest;
 import org.example.arch.dtos.endereco.EnderecoResponse;
 import org.example.arch.dtos.endereco.EnderecoUpdateRequest;
-import org.example.arch.entities.Endereco;
 import org.example.arch.services.EnderecoService;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,7 +18,7 @@ public class EnderecoController {
     public final EnderecoService service;
 
     @PostMapping("/salvar")
-    public ResponseEntity<Void> salvar (@RequestBody EnderecoRequest request){
+    public ResponseEntity<Void> salvar(@RequestBody EnderecoRequest request){
         service.salvar(request);
         return ResponseEntity.ok().build();
     }
@@ -34,7 +32,7 @@ public class EnderecoController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id){
         service.excluir(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping

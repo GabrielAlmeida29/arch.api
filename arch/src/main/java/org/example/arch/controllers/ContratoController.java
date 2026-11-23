@@ -1,7 +1,6 @@
 package org.example.arch.controllers;
 
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.Response;
 import org.example.arch.dtos.contrato.ContratoRequest;
 import org.example.arch.dtos.contrato.ContratoResponse;
 import org.example.arch.dtos.contrato.ContratoUpdateRequest;
@@ -33,7 +32,7 @@ public class ContratoController {
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> excluir(@PathVariable Long id){
         service.excluir(id);
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping
@@ -43,7 +42,7 @@ public class ContratoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ContratoResponse> buscarPorId(@PathVariable Long id){
-        return  ResponseEntity.ok(service.buscarPorId(id));
+        return ResponseEntity.ok(service.buscarPorId(id));
     }
 
 }

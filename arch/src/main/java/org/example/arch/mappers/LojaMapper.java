@@ -12,10 +12,16 @@ import org.mapstruct.MappingTarget;
 public interface LojaMapper {
 
     @Mapping(target = "id", ignore = true)
+    @Mapping(target = "endereco", ignore = true)
+    @Mapping(target = "contratos", ignore = true)
     Loja toEntity(LojaRequest request);
 
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "endereco", ignore = true)
+    @Mapping(target = "contratos", ignore = true)
     void copyToEntity(LojaUpdateRequest resquest, @MappingTarget Loja entity);
 
+    @Mapping(source = "endereco.id", target = "enderecoId")
     LojaResponse toDto(Loja entity);
 
 }

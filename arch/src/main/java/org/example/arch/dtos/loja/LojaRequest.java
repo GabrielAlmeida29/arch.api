@@ -2,10 +2,6 @@ package org.example.arch.dtos.loja;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.example.arch.entities.Contrato;
-import org.example.arch.entities.Endereco;
-
-import java.util.List;
 
 @Getter
 @Setter
@@ -13,7 +9,6 @@ public class LojaRequest {
     private String nome;
     private String cnpj;
     private String email;
-    private Endereco endereco;
+    private Long enderecoId;
     private boolean status;
-    private List<Contrato> contratos;
 }
