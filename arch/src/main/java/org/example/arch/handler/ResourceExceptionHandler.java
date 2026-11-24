@@ -1,0 +1,57 @@
+package org.example.arch.handler;
+
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.context.request.WebRequest;
+
+import java.time.OffsetDateTime;
+import java.util.List;
+
+@ControllerAdvice
+public class ResourceExceptionHandler {
+
+	@ExceptionHandler(HttpMessageNotReadableException.class)
+	public ResponseEntity<Error> httpMessage(HttpMessageNotReadableException ex, WebRequest request){
+		HttpStatus status = HttpStatus.BAD_REQUEST;
+		Error error = new Error();
+		error.setStatus(status.value());
+		error.setTitle("Bad Request");
+		error.setTimestamp(OffsetDateTime.now());
+		error.setDetail(ex.getClass() + " " + ex.getMessage());
+		error.setUserMessage("Requisicao Mal Formatada");
+		return ResponseEntity.status(status).body(error);
+	}
+
+	@ExceptionHandler(MethodArgumentNotValidException.class)
+	public ResponseEntity<Error> validationException(MethodArgumentNotValidException ex, HttpServletRequest request) {
+		HttpStatus status = HttpStatus.UNPROCESSABLE_ENTITY;
+
+		List<Error.ValidationError> validationErrors = ex.getBindingResult().getAllErrors().stream()
+				.map(objectError -> {
+					String message = objectError.getDefaultMessage();
+					String name = ((FieldError) objectError).getField();
+
+					Error.ValidationError validationError = new Error.ValidationError();
+					validationError.setName(name);
+					validationError.setUserMessage(message);
+					return validationError;
+				}).toList();
+
+		Error error = new Error();
+		error.setStatus(status.value());
+		error.setTitle("Erro validacao");
+		error.setTimestamp(OffsetDateTime.now());
+		error.setDetail(ex.getMessage());
+		error.setUserMessage("Erro em campo de validacao");
+		error.setValidationErrors(validationErrors);
+
+		return ResponseEntity.status(status).body(error);
+	}
+
+}
