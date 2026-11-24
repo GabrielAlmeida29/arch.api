@@ -1,5 +1,6 @@
 package org.example.arch.controllers;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.arch.dtos.contrato.ContratoRequest;
 import org.example.arch.dtos.contrato.ContratoResponse;
@@ -18,7 +19,7 @@ public class ContratoController {
     public final ContratoService service;
 
     @PostMapping("/salvar")
-    public ResponseEntity<Void> salvar(@RequestBody ContratoRequest request){
+    public ResponseEntity<Void> salvar(@Valid @RequestBody ContratoRequest request){
         service.salvar(request);
         return ResponseEntity.ok().build();
     }
