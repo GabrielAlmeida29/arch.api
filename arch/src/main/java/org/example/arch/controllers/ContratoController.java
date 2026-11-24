@@ -6,6 +6,9 @@ import org.example.arch.dtos.contrato.ContratoRequest;
 import org.example.arch.dtos.contrato.ContratoResponse;
 import org.example.arch.dtos.contrato.ContratoUpdateRequest;
 import org.example.arch.services.ContratoService;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -37,8 +40,8 @@ public class ContratoController {
     }
 
     @GetMapping
-    public ResponseEntity<List<ContratoResponse>> buscarTodos(){
-        return ResponseEntity.ok(service.buscarTodos());
+    public ResponseEntity<Page<ContratoResponse>> buscarTodos(@ParameterObject Pageable pageable){
+        return ResponseEntity.ok(service.buscarTodos(pageable));
     }
 
     @GetMapping("/{id}")

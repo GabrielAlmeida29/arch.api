@@ -11,6 +11,8 @@ import org.example.arch.repositories.ContratoRepository;
 import org.example.arch.repositories.EspecificadorRepository;
 import org.example.arch.repositories.GerenteRepository;
 import org.example.arch.repositories.LojaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
@@ -63,11 +65,9 @@ public class ContratoService {
         repository.deleteById(id);
     }
 
-    public List<ContratoResponse> buscarTodos(){
-        return repository.findAll()
-                .stream()
-                .map(mapper::toDto)
-                .toList();
+    public Page<ContratoResponse> buscarTodos(Pageable pageable){
+        return repository.findAll(pageable)
+                .map(object -> mapper.toDto(object));
     }
 
     public ContratoResponse buscarPorId(Long id){
