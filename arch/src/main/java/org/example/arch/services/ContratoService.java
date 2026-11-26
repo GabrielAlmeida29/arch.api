@@ -3,9 +3,14 @@ package org.example.arch.services;
 import lombok.RequiredArgsConstructor;
 import org.example.arch.dtos.contrato.ContratoRequest;
 import org.example.arch.dtos.contrato.ContratoResponse;
+import org.example.arch.dtos.contrato.ContratoResumeResponse;
 import org.example.arch.dtos.contrato.ContratoUpdateRequest;
 import org.example.arch.entities.Contrato;
 import org.example.arch.enums.ContratoStatus;
+import org.example.arch.handler.exceptions.ContratoInexistenteException;
+import org.example.arch.handler.exceptions.EspecificadorInexistenteException;
+import org.example.arch.handler.exceptions.GerenteInexistenteException;
+import org.example.arch.handler.exceptions.LojaInexistenteException;
 import org.example.arch.mappers.ContratoMapper;
 import org.example.arch.repositories.ContratoRepository;
 import org.example.arch.repositories.EspecificadorRepository;
@@ -30,9 +35,9 @@ public class ContratoService {
 
     public void salvar(ContratoRequest request){
         Contrato contrato = mapper.toEntity(request);
-        contrato.setLoja(lojaRepository.findById(request.getLojaId()).orElseThrow(RuntimeException::new));
-        contrato.setEspecificador(especificadorRepository.findById(request.getEspecificadorId()).orElseThrow(RuntimeException::new));
-        contrato.setGerente(gerenteRepository.findById(request.getGerenteId()).orElseThrow(RuntimeException::new));
+        contrato.setLoja(lojaRepository.findById(request.getLojaId()).orElseThrow(LojaInexistenteException::new));
+        contrato.setEspecificador(especificadorRepository.findById(request.getEspecificadorId()).orElseThrow(EspecificadorInexistenteException::new));
+        contrato.setGerente(gerenteRepository.findById(request.getGerenteId()).orElseThrow(GerenteInexistenteException::new));
         contrato.setStatus(ContratoStatus.PENDENTE);
         contrato.setDataCriacao(LocalDateTime.now());
         contrato.setUltimaAlteracao(LocalDateTime.now());
@@ -41,16 +46,16 @@ public class ContratoService {
 
     public void atualizar(Long id, ContratoUpdateRequest request){
         Contrato contrato = repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+                .orElseThrow(ContratoInexistenteException::new);
         mapper.copyToEntity(request, contrato);
         if (request.getLojaId() != null) {
-            contrato.setLoja(lojaRepository.findById(request.getLojaId()).orElseThrow(RuntimeException::new));
+            contrato.setLoja(lojaRepository.findById(request.getLojaId()).orElseThrow(LojaInexistenteException::new));
         }
         if (request.getEspecificadorId() != null) {
-            contrato.setEspecificador(especificadorRepository.findById(request.getEspecificadorId()).orElseThrow(RuntimeException::new));
+            contrato.setEspecificador(especificadorRepository.findById(request.getEspecificadorId()).orElseThrow(EspecificadorInexistenteException::new));
         }
         if (request.getGerenteId() != null) {
-            contrato.setGerente(gerenteRepository.findById(request.getGerenteId()).orElseThrow(RuntimeException::new));
+            contrato.setGerente(gerenteRepository.findById(request.getGerenteId()).orElseThrow(GerenteInexistenteException::new));
         }
         contrato.setUltimaAlteracao(LocalDateTime.now());
         if (request.getStatus() == ContratoStatus.APROVADO) {
@@ -61,18 +66,18 @@ public class ContratoService {
 
     public void excluir(Long id){
         repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+                .orElseThrow(ContratoInexistenteException::new);
         repository.deleteById(id);
     }
 
-    public Page<ContratoResponse> buscarTodos(Pageable pageable){
+    public Page<ContratoResumeResponse> buscarTodos(Pageable pageable){
         return repository.findAll(pageable)
-                .map(object -> mapper.toDto(object));
+                .map(object -> mapper.toResumeDto(object));
     }
 
     public ContratoResponse buscarPorId(Long id){
         Contrato contrato = repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+                .orElseThrow(ContratoInexistenteException::new);
         return mapper.toDto(contrato);
     }
 

@@ -2,6 +2,7 @@ package org.example.arch.mappers;
 
 import org.example.arch.dtos.contrato.ContratoRequest;
 import org.example.arch.dtos.contrato.ContratoResponse;
+import org.example.arch.dtos.contrato.ContratoResumeResponse;
 import org.example.arch.dtos.contrato.ContratoUpdateRequest;
 import org.example.arch.entities.Contrato;
 import org.mapstruct.Mapper;
@@ -35,5 +36,7 @@ public interface ContratoMapper {
     @Mapping(source = "especificador.id", target = "especificadorId")
     @Mapping(source = "gerente.id", target = "gerenteId")
     ContratoResponse toDto(Contrato entity);
+
+    ContratoResumeResponse toResumeDto(Contrato entity);
 
 }

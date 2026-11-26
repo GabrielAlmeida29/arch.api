@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.arch.dtos.contrato.ContratoRequest;
 import org.example.arch.dtos.contrato.ContratoResponse;
+import org.example.arch.dtos.contrato.ContratoResumeResponse;
 import org.example.arch.dtos.contrato.ContratoUpdateRequest;
 import org.example.arch.services.ContratoService;
 import org.springdoc.core.annotations.ParameterObject;
@@ -40,7 +41,7 @@ public class ContratoController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<ContratoResponse>> buscarTodos(@ParameterObject Pageable pageable){
+    public ResponseEntity<Page<ContratoResumeResponse>> buscarTodos(@ParameterObject Pageable pageable){
         return ResponseEntity.ok(service.buscarTodos(pageable));
     }
 

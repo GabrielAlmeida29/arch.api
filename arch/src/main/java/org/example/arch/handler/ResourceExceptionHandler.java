@@ -1,6 +1,10 @@
 package org.example.arch.handler;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.example.arch.handler.exceptions.ContratoInexistenteException;
+import org.example.arch.handler.exceptions.EspecificadorInexistenteException;
+import org.example.arch.handler.exceptions.GerenteInexistenteException;
+import org.example.arch.handler.exceptions.LojaInexistenteException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -51,6 +55,37 @@ public class ResourceExceptionHandler {
 		error.setUserMessage("Erro em campo de validacao");
 		error.setValidationErrors(validationErrors);
 
+		return ResponseEntity.status(status).body(error);
+	}
+
+	@ExceptionHandler(ContratoInexistenteException.class)
+	public ResponseEntity<Error> contratoInexistente(ContratoInexistenteException ex) {
+		return notFound(ex, "Contrato não encontrado");
+	}
+
+	@ExceptionHandler(LojaInexistenteException.class)
+	public ResponseEntity<Error> lojaInexistente(LojaInexistenteException ex) {
+		return notFound(ex, "Loja não encontrada");
+	}
+
+	@ExceptionHandler(EspecificadorInexistenteException.class)
+	public ResponseEntity<Error> especificadorInexistente(EspecificadorInexistenteException ex) {
+		return notFound(ex, "Especificador não encontrado");
+	}
+
+	@ExceptionHandler(GerenteInexistenteException.class)
+	public ResponseEntity<Error> gerenteInexistente(GerenteInexistenteException ex) {
+		return notFound(ex, "Gerente não encontrado");
+	}
+
+	private ResponseEntity<Error> notFound(RuntimeException ex, String userMessage) {
+		HttpStatus status = HttpStatus.NOT_FOUND;
+		Error error = new Error();
+		error.setStatus(status.value());
+		error.setTitle("Not Found");
+		error.setTimestamp(OffsetDateTime.now());
+		error.setDetail(ex.getClass() + " " + userMessage);
+		error.setUserMessage(userMessage);
 		return ResponseEntity.status(status).body(error);
 	}
 
