@@ -1,4 +1,3 @@
 package org.example.arch.handler.exceptions;
 
-public class GerenteInexistenteException extends RuntimeException{
-}
+public class GerenteInexistenteException extends RuntimeException {}

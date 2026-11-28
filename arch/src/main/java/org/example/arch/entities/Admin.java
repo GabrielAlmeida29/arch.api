@@ -1,6 +1,7 @@
 package org.example.arch.entities;
 
 import jakarta.persistence.*;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -9,7 +10,5 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @Entity
-@Table(name="tb_admin")
-public class Admin extends Usuario {
-
-}
+@Table(name = "tb_admin")
+public class Admin extends Usuario {}

@@ -29,5 +29,4 @@ public interface UsuarioMapper {
         if (usuario instanceof Especificador) return "ESPECIFICADOR";
         return "USUARIO";
     }
-
 }

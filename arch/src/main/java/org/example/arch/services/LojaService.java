@@ -1,6 +1,7 @@
 package org.example.arch.services;
 
 import lombok.AllArgsConstructor;
+
 import org.example.arch.dtos.loja.LojaRequest;
 import org.example.arch.dtos.loja.LojaResponse;
 import org.example.arch.dtos.loja.LojaUpdateRequest;
@@ -20,38 +21,40 @@ public class LojaService {
     private final EnderecoRepository enderecoRepository;
     private final LojaMapper mapper;
 
-    public void salvar(LojaRequest request){
+    public void salvar(LojaRequest request) {
         Loja loja = mapper.toEntity(request);
         if (request.getEnderecoId() != null) {
-            loja.setEndereco(enderecoRepository.findById(request.getEnderecoId()).orElseThrow(RuntimeException::new));
+            loja.setEndereco(
+                    enderecoRepository
+                            .findById(request.getEnderecoId())
+                            .orElseThrow(RuntimeException::new));
         }
         repository.save(loja);
     }
 
-    public void atualizar(Long id, LojaUpdateRequest request){
+    public void atualizar(Long id, LojaUpdateRequest request) {
         Loja loja = repository.findById(id).orElseThrow(RuntimeException::new);
         mapper.copyToEntity(request, loja);
         if (request.getEnderecoId() != null) {
-            loja.setEndereco(enderecoRepository.findById(request.getEnderecoId()).orElseThrow(RuntimeException::new));
+            loja.setEndereco(
+                    enderecoRepository
+                            .findById(request.getEnderecoId())
+                            .orElseThrow(RuntimeException::new));
         }
         repository.save(loja);
     }
 
-    public void excluir(Long id){
+    public void excluir(Long id) {
         Loja loja = repository.findById(id).orElseThrow(RuntimeException::new);
         repository.delete(loja);
     }
 
-    public List<LojaResponse> buscarTodos(){
-        return repository.findAll()
-                .stream()
-                .map(mapper::toDto)
-                .toList();
+    public List<LojaResponse> buscarTodos() {
+        return repository.findAll().stream().map(mapper::toDto).toList();
     }
 
-    public LojaResponse buscarPorId(Long id){
+    public LojaResponse buscarPorId(Long id) {
         Loja loja = repository.findById(id).orElseThrow(RuntimeException::new);
         return mapper.toDto(loja);
     }
-
 }

@@ -1,6 +1,7 @@
 package org.example.arch.services;
 
 import lombok.RequiredArgsConstructor;
+
 import org.example.arch.dtos.especificador.EspecificadorRequest;
 import org.example.arch.dtos.especificador.EspecificadorResponse;
 import org.example.arch.dtos.especificador.EspecificadorUpdateRequest;
@@ -20,41 +21,40 @@ public class EspecificadorService {
     private final EnderecoRepository enderecoRepository;
     private final EspecificadorMapper mapper;
 
-    public void salvar(EspecificadorRequest request){
+    public void salvar(EspecificadorRequest request) {
         Especificador especificador = mapper.toEntity(request);
         if (request.getEnderecoId() != null) {
-            especificador.setEndereco(enderecoRepository.findById(request.getEnderecoId()).orElseThrow(RuntimeException::new));
+            especificador.setEndereco(
+                    enderecoRepository
+                            .findById(request.getEnderecoId())
+                            .orElseThrow(RuntimeException::new));
         }
         repository.save(especificador);
     }
 
-    public void atualizar(Long id, EspecificadorUpdateRequest request){
-        Especificador especificador = repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public void atualizar(Long id, EspecificadorUpdateRequest request) {
+        Especificador especificador = repository.findById(id).orElseThrow(RuntimeException::new);
         mapper.copyToEntity(request, especificador);
         if (request.getEnderecoId() != null) {
-            especificador.setEndereco(enderecoRepository.findById(request.getEnderecoId()).orElseThrow(RuntimeException::new));
+            especificador.setEndereco(
+                    enderecoRepository
+                            .findById(request.getEnderecoId())
+                            .orElseThrow(RuntimeException::new));
         }
         repository.save(especificador);
     }
 
-    public void excluir(Long id){
-        repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public void excluir(Long id) {
+        repository.findById(id).orElseThrow(RuntimeException::new);
         repository.deleteById(id);
     }
 
-    public List<EspecificadorResponse> buscarTodos(){
-        return repository.findAll()
-                .stream()
-                .map(mapper::toDto)
-                .toList();
+    public List<EspecificadorResponse> buscarTodos() {
+        return repository.findAll().stream().map(mapper::toDto).toList();
     }
 
-    public EspecificadorResponse buscarPorId(Long id){
-        Especificador especificador = repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public EspecificadorResponse buscarPorId(Long id) {
+        Especificador especificador = repository.findById(id).orElseThrow(RuntimeException::new);
         return mapper.toDto(especificador);
     }
-
 }

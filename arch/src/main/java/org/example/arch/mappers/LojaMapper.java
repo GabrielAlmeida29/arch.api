@@ -23,5 +23,4 @@ public interface LojaMapper {
 
     @Mapping(source = "endereco.id", target = "enderecoId")
     LojaResponse toDto(Loja entity);
-
 }

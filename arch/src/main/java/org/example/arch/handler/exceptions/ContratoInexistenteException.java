@@ -1,4 +1,3 @@
 package org.example.arch.handler.exceptions;
 
-public class ContratoInexistenteException extends RuntimeException{
-}
+public class ContratoInexistenteException extends RuntimeException {}

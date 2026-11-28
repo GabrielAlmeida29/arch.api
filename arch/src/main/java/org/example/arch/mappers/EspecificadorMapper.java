@@ -25,5 +25,4 @@ public interface EspecificadorMapper {
 
     @Mapping(source = "endereco.id", target = "enderecoId")
     EspecificadorResponse toDto(Especificador entity);
-
 }

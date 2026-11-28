@@ -1,10 +1,12 @@
 package org.example.arch.entities;
 
 import jakarta.persistence.*;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
 import org.example.arch.enums.ContratoStatus;
 
 import java.math.BigDecimal;
@@ -16,27 +18,22 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name="tb_contrato")
+@Table(name = "tb_contrato")
 public class Contrato {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-    @Column
-    private BigDecimal valorBruto;
+    @Column private BigDecimal valorBruto;
 
-    @Column
-    private BigDecimal retencao;
+    @Column private BigDecimal retencao;
 
-    @Column
-    private BigDecimal desconto;
+    @Column private BigDecimal desconto;
 
-    @Column
-    private LocalDate dataVenda;
+    @Column private LocalDate dataVenda;
 
-    @Column
-    private int numeroPedido;
+    @Column private int numeroPedido;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "loja_id", nullable = false)
@@ -53,13 +50,9 @@ public class Contrato {
     @Enumerated(value = EnumType.STRING)
     private ContratoStatus status;
 
-    @Column
-    private LocalDateTime dataCriacao;
+    @Column private LocalDateTime dataCriacao;
 
-    @Column
-    private LocalDateTime ultimaAlteracao;
+    @Column private LocalDateTime ultimaAlteracao;
 
-    @Column
-    private LocalDateTime dataAprovacao;
-
+    @Column private LocalDateTime dataAprovacao;
 }

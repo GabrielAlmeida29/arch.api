@@ -1,5 +1,8 @@
 package org.example.arch.handler;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import org.example.arch.handler.exceptions.ContratoInexistenteException;
 import org.example.arch.handler.exceptions.EspecificadorInexistenteException;
 import org.example.arch.handler.exceptions.GerenteInexistenteException;
@@ -8,39 +11,43 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
 class ResourceExceptionHandlerTest {
 
-	private final ResourceExceptionHandler handler = new ResourceExceptionHandler();
+    private final ResourceExceptionHandler handler = new ResourceExceptionHandler();
 
-	@Test
-	void contratoInexistenteRetornaNotFound() {
-		assertNotFound(handler.contratoInexistente(new ContratoInexistenteException()), "Contrato não encontrado");
-	}
+    @Test
+    void contratoInexistenteRetornaNotFound() {
+        assertNotFound(
+                handler.contratoInexistente(new ContratoInexistenteException()),
+                "Contrato não encontrado");
+    }
 
-	@Test
-	void lojaInexistenteRetornaNotFound() {
-		assertNotFound(handler.lojaInexistente(new LojaInexistenteException()), "Loja não encontrada");
-	}
+    @Test
+    void lojaInexistenteRetornaNotFound() {
+        assertNotFound(
+                handler.lojaInexistente(new LojaInexistenteException()), "Loja não encontrada");
+    }
 
-	@Test
-	void especificadorInexistenteRetornaNotFound() {
-		assertNotFound(handler.especificadorInexistente(new EspecificadorInexistenteException()), "Especificador não encontrado");
-	}
+    @Test
+    void especificadorInexistenteRetornaNotFound() {
+        assertNotFound(
+                handler.especificadorInexistente(new EspecificadorInexistenteException()),
+                "Especificador não encontrado");
+    }
 
-	@Test
-	void gerenteInexistenteRetornaNotFound() {
-		assertNotFound(handler.gerenteInexistente(new GerenteInexistenteException()), "Gerente não encontrado");
-	}
+    @Test
+    void gerenteInexistenteRetornaNotFound() {
+        assertNotFound(
+                handler.gerenteInexistente(new GerenteInexistenteException()),
+                "Gerente não encontrado");
+    }
 
-	private void assertNotFound(ResponseEntity<Error> response, String userMessage) {
-		assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
-		assertNotNull(response.getBody());
-		assertEquals(HttpStatus.NOT_FOUND.value(), response.getBody().getStatus());
-		assertEquals("Not Found", response.getBody().getTitle());
-		assertEquals(userMessage, response.getBody().getUserMessage());
-		assertNotNull(response.getBody().getTimestamp());
-	}
+    private void assertNotFound(ResponseEntity<Error> response, String userMessage) {
+        assertEquals(HttpStatus.NOT_FOUND, response.getStatusCode());
+        assertNotNull(response.getBody());
+        assertEquals(HttpStatus.NOT_FOUND.value(), response.getBody().getStatus());
+        assertEquals("Not Found", response.getBody().getTitle());
+        assertEquals(userMessage, response.getBody().getUserMessage());
+        assertNotNull(response.getBody().getTimestamp());
+    }
 }

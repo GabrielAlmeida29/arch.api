@@ -38,5 +38,4 @@ public interface ContratoMapper {
     ContratoResponse toDto(Contrato entity);
 
     ContratoResumeResponse toResumeDto(Contrato entity);
-
 }

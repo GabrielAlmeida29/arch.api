@@ -1,6 +1,7 @@
 package org.example.arch.services;
 
 import lombok.RequiredArgsConstructor;
+
 import org.example.arch.dtos.ponto.PontoRequest;
 import org.example.arch.dtos.ponto.PontoResponse;
 import org.example.arch.dtos.ponto.PontoUpdateRequest;
@@ -20,39 +21,38 @@ public class PontoService {
     private final EspecificadorRepository especificadorRepository;
     private final PontoMapper mapper;
 
-    public void salvar(PontoRequest request){
+    public void salvar(PontoRequest request) {
         Ponto ponto = mapper.toEntity(request);
-        ponto.setEspecificador(especificadorRepository.findById(request.getEspecificadorId()).orElseThrow(RuntimeException::new));
+        ponto.setEspecificador(
+                especificadorRepository
+                        .findById(request.getEspecificadorId())
+                        .orElseThrow(RuntimeException::new));
         repository.save(ponto);
     }
 
-    public void atualizar(Long id, PontoUpdateRequest request){
-        Ponto ponto = repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public void atualizar(Long id, PontoUpdateRequest request) {
+        Ponto ponto = repository.findById(id).orElseThrow(RuntimeException::new);
         mapper.copyToEntity(request, ponto);
         if (request.getEspecificadorId() != null) {
-            ponto.setEspecificador(especificadorRepository.findById(request.getEspecificadorId()).orElseThrow(RuntimeException::new));
+            ponto.setEspecificador(
+                    especificadorRepository
+                            .findById(request.getEspecificadorId())
+                            .orElseThrow(RuntimeException::new));
         }
         repository.save(ponto);
     }
 
-    public void excluir(Long id){
-        repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public void excluir(Long id) {
+        repository.findById(id).orElseThrow(RuntimeException::new);
         repository.deleteById(id);
     }
 
-    public List<PontoResponse> buscarTodos(){
-        return repository.findAll()
-                .stream()
-                .map(mapper::toDto)
-                .toList();
+    public List<PontoResponse> buscarTodos() {
+        return repository.findAll().stream().map(mapper::toDto).toList();
     }
 
-    public PontoResponse buscarPorId(Long id){
-        Ponto ponto = repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public PontoResponse buscarPorId(Long id) {
+        Ponto ponto = repository.findById(id).orElseThrow(RuntimeException::new);
         return mapper.toDto(ponto);
     }
-
 }

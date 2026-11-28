@@ -1,6 +1,7 @@
 package org.example.arch.entities;
 
 import jakarta.persistence.*;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,7 +14,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="tb_gerente")
+@Table(name = "tb_gerente")
 public class Gerente extends Usuario {
 
     @ManyToMany
@@ -22,5 +23,4 @@ public class Gerente extends Usuario {
 
     @OneToMany(mappedBy = "gerente")
     private List<Contrato> contratos;
-
 }

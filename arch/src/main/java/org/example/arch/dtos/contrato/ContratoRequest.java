@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -14,28 +15,17 @@ import java.time.LocalDate;
 @Setter
 public class ContratoRequest {
 
-    @Positive
-    private BigDecimal valorBruto;
+    @Positive private BigDecimal valorBruto;
 
-    @PositiveOrZero
-    private BigDecimal desconto;
+    @PositiveOrZero private BigDecimal desconto;
 
-    @PastOrPresent
-    private LocalDate dataVenda;
+    @PastOrPresent private LocalDate dataVenda;
 
-    @NotNull
-    @Positive
-    private int numeroPedido;
+    @NotNull @Positive private int numeroPedido;
 
-    @NotNull
-    @Positive
-    private Long lojaId;
+    @NotNull @Positive private Long lojaId;
 
-    @NotNull
-    @Positive
-    private Long especificadorId;
+    @NotNull @Positive private Long especificadorId;
 
-    @NotNull
-    @Positive
-    private Long gerenteId;
+    @NotNull @Positive private Long gerenteId;
 }

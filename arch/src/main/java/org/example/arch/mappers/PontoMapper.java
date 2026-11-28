@@ -21,5 +21,4 @@ public interface PontoMapper {
 
     @Mapping(source = "especificador.id", target = "especificadorId")
     PontoResponse toDto(Ponto entity);
-
 }

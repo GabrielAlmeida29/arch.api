@@ -28,5 +28,4 @@ public interface GerenteMapper {
     default Long lojaParaId(Loja loja) {
         return loja == null ? null : loja.getId();
     }
-
 }

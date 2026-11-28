@@ -2,6 +2,7 @@ package org.example.arch.mappers;
 
 import org.example.arch.dtos.admin.AdminRequest;
 import org.example.arch.dtos.admin.AdminResponse;
+import org.example.arch.dtos.admin.AdminResumeResponse;
 import org.example.arch.dtos.admin.AdminUpdateRequest;
 import org.example.arch.entities.Admin;
 import org.mapstruct.Mapper;
@@ -18,4 +19,5 @@ public interface AdminMapper {
 
     AdminResponse toDto(Admin entity);
 
+    AdminResumeResponse toResumeDto(Admin entity);
 }

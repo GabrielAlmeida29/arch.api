@@ -1,6 +1,7 @@
 package org.example.arch.entities;
 
 import jakarta.persistence.*;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -11,7 +12,7 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="tb_usuario")
+@Table(name = "tb_usuario")
 @Inheritance(strategy = InheritanceType.JOINED)
 public class Usuario {
 
@@ -19,16 +20,12 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-    @Column
-    private String nome;
+    @Column private String nome;
 
     @Column(unique = true, nullable = false)
     private String email;
 
-    @Column
-    private String senha;
+    @Column private String senha;
 
-    @Column
-    private boolean ativo;
-
+    @Column private boolean ativo;
 }

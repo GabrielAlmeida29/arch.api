@@ -9,5 +9,4 @@ public class ArchApplication {
     public static void main(String[] args) {
         SpringApplication.run(ArchApplication.class, args);
     }
-
 }

@@ -1,6 +1,7 @@
 package org.example.arch.entities;
 
 import jakarta.persistence.*;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,30 +14,26 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="tb_loja")
+@Table(name = "tb_loja")
 public class Loja {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
 
-    @Column
-    private String nome;
+    @Column private String nome;
 
     @Column(unique = true)
     private String cnpj;
 
-    @Column
-    private String email;
+    @Column private String email;
 
     @OneToOne
     @JoinColumn(name = "endereco_id")
     private Endereco endereco;
 
-    @Column
-    private boolean status;
+    @Column private boolean status;
 
     @OneToMany(mappedBy = "loja")
     private List<Contrato> contratos;
-
 }

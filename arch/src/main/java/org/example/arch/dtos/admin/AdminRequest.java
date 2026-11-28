@@ -1,14 +1,20 @@
 package org.example.arch.dtos.admin;
 
-import jakarta.persistence.Column;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 public class AdminRequest {
-    private String nome;
-    private String email;
-    private String senha;
+
+    @NotBlank private String nome;
+
+    @Email private String email;
+
+    @NotBlank private String senha;
+
     private boolean ativo;
 }

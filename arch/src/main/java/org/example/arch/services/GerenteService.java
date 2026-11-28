@@ -1,6 +1,7 @@
 package org.example.arch.services;
 
 import lombok.RequiredArgsConstructor;
+
 import org.example.arch.dtos.gerente.GerenteRequest;
 import org.example.arch.dtos.gerente.GerenteResponse;
 import org.example.arch.dtos.gerente.GerenteUpdateRequest;
@@ -25,15 +26,14 @@ public class GerenteService {
     private final LojaRepository lojaRepository;
     private final GerenteMapper mapper;
 
-    public void salvar(GerenteRequest request){
+    public void salvar(GerenteRequest request) {
         Gerente gerente = mapper.toEntity(request);
         gerente.setLojas(buscarLojas(request.getLojaIds()));
         repository.save(gerente);
     }
 
-    public void atualizar(Long id, GerenteUpdateRequest request){
-        Gerente gerente = repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public void atualizar(Long id, GerenteUpdateRequest request) {
+        Gerente gerente = repository.findById(id).orElseThrow(RuntimeException::new);
         mapper.copyToEntity(request, gerente);
         if (request.getLojaIds() != null) {
             gerente.setLojas(buscarLojas(request.getLojaIds()));
@@ -41,26 +41,21 @@ public class GerenteService {
         repository.save(gerente);
     }
 
-    public void excluir(Long id){
-        repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public void excluir(Long id) {
+        repository.findById(id).orElseThrow(RuntimeException::new);
         repository.deleteById(id);
     }
 
-    public List<GerenteResponse> buscarTodos(){
-        return repository.findAll()
-                .stream()
-                .map(mapper::toDto)
-                .toList();
+    public List<GerenteResponse> buscarTodos() {
+        return repository.findAll().stream().map(mapper::toDto).toList();
     }
 
-    public GerenteResponse buscarPorId(Long id){
-        Gerente gerente = repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public GerenteResponse buscarPorId(Long id) {
+        Gerente gerente = repository.findById(id).orElseThrow(RuntimeException::new);
         return mapper.toDto(gerente);
     }
 
-    private List<Loja> buscarLojas(List<Long> ids){
+    private List<Loja> buscarLojas(List<Long> ids) {
         if (ids == null || ids.isEmpty()) {
             return new ArrayList<>();
         }
@@ -71,5 +66,4 @@ public class GerenteService {
         }
         return new ArrayList<>(lojas);
     }
-
 }

@@ -1,15 +1,18 @@
 package org.example.arch.services;
 
 import lombok.RequiredArgsConstructor;
+
 import org.example.arch.dtos.admin.AdminRequest;
 import org.example.arch.dtos.admin.AdminResponse;
+import org.example.arch.dtos.admin.AdminResumeResponse;
 import org.example.arch.dtos.admin.AdminUpdateRequest;
 import org.example.arch.entities.Admin;
+import org.example.arch.handler.exceptions.AdminInexistenteException;
 import org.example.arch.mappers.AdminMapper;
 import org.example.arch.repositories.AdminRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -23,29 +26,23 @@ public class AdminService {
         repository.save(admin);
     }
 
-    public void atualizar(Long id, AdminUpdateRequest request){
-        Admin admin = repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public void atualizar(Long id, AdminUpdateRequest request) {
+        Admin admin = repository.findById(id).orElseThrow(AdminInexistenteException::new);
         mapper.copyToEntity(request, admin);
         repository.save(admin);
     }
 
-    public void excluir(Long id){
-        repository.findById(id)
-                .orElseThrow(RuntimeException::new);
+    public void excluir(Long id) {
+        repository.findById(id).orElseThrow(AdminInexistenteException::new);
         repository.deleteById(id);
     }
 
-    public List<AdminResponse> buscarTodos(){
-       return repository.findAll()
-               .stream()
-               .map(mapper::toDto)
-               .toList();
+    public Page<AdminResumeResponse> buscarTodos(Pageable pageable) {
+        return repository.findAll(pageable).map(mapper::toResumeDto);
     }
 
-    public AdminResponse buscarPorId(Long id){
-        Admin admin = repository.findById(id).orElseThrow(RuntimeException::new);
+    public AdminResponse buscarPorId(Long id) {
+        Admin admin = repository.findById(id).orElseThrow(AdminInexistenteException::new);
         return mapper.toDto(admin);
     }
-
 }

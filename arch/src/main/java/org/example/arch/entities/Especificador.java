@@ -1,10 +1,12 @@
 package org.example.arch.entities;
 
 import jakarta.persistence.*;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+
 import org.example.arch.enums.Categoria;
 import org.example.arch.enums.TipoDocumento;
 
@@ -16,23 +18,19 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name="tb_especificador")
+@Table(name = "tb_especificador")
 public class Especificador extends Usuario {
 
     @Enumerated(value = EnumType.STRING)
     private TipoDocumento tipoDocumento;
 
-    @Column
-    private String telefone;
+    @Column private String telefone;
 
-    @Column
-    private LocalDate dataDeNascimento;
+    @Column private LocalDate dataDeNascimento;
 
-    @OneToOne
-    private Endereco endereco;
+    @OneToOne private Endereco endereco;
 
-    @Column
-    private String escritorio;
+    @Column private String escritorio;
 
     @Enumerated(value = EnumType.STRING)
     private Categoria categoria;
@@ -42,5 +40,4 @@ public class Especificador extends Usuario {
 
     @OneToMany(mappedBy = "especificador")
     private List<Ponto> saldo;
-
 }
