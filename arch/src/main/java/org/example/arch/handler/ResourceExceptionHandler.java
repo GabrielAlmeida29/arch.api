@@ -87,6 +87,11 @@ public class ResourceExceptionHandler {
         return notFound(ex, "Admin não encontrado");
     }
 
+    @ExceptionHandler(EnderecoInexistenteException.class)
+    public ResponseEntity<Error> enderecoInexistente(EnderecoInexistenteException ex) {
+        return notFound(ex, "Endereço não encontrado");
+    }
+
     private ResponseEntity<Error> notFound(RuntimeException ex, String userMessage) {
         HttpStatus status = HttpStatus.NOT_FOUND;
         Error error = new Error();

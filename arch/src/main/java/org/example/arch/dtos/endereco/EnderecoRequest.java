@@ -1,14 +1,17 @@
 package org.example.arch.dtos.endereco;
 
+import jakarta.validation.constraints.NotBlank;
+
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 public class EnderecoRequest {
-    private String rua;
-    private String numero;
-    private String cidade;
-    private String uf;
-    private String cep;
+
+    @NotBlank private String rua;
+
+    @NotBlank private String numero;
+
+    @NotBlank private String cidade;
 }

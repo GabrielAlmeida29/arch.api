@@ -1,5 +1,7 @@
 package org.example.arch.controllers;
 
+import jakarta.validation.Valid;
+
 import lombok.RequiredArgsConstructor;
 
 import org.example.arch.dtos.admin.AdminRequest;
@@ -28,7 +30,7 @@ public class AdminController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Void> atualizar(
-            @PathVariable Long id, @RequestBody AdminUpdateRequest request) {
+            @Valid @PathVariable Long id, @RequestBody AdminUpdateRequest request) {
         service.atualizar(id, request);
         return ResponseEntity.ok().build();
     }

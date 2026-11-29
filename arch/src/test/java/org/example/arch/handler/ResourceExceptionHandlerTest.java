@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import org.example.arch.handler.exceptions.ContratoInexistenteException;
+import org.example.arch.handler.exceptions.EnderecoInexistenteException;
 import org.example.arch.handler.exceptions.EspecificadorInexistenteException;
 import org.example.arch.handler.exceptions.GerenteInexistenteException;
 import org.example.arch.handler.exceptions.LojaInexistenteException;
@@ -40,6 +41,13 @@ class ResourceExceptionHandlerTest {
         assertNotFound(
                 handler.gerenteInexistente(new GerenteInexistenteException()),
                 "Gerente não encontrado");
+    }
+
+    @Test
+    void enderecoInexistenteRetornaNotFound() {
+        assertNotFound(
+                handler.enderecoInexistente(new EnderecoInexistenteException()),
+                "Endereço não encontrado");
     }
 
     private void assertNotFound(ResponseEntity<Error> response, String userMessage) {

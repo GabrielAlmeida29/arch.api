@@ -4,13 +4,15 @@ import lombok.AllArgsConstructor;
 
 import org.example.arch.dtos.endereco.EnderecoRequest;
 import org.example.arch.dtos.endereco.EnderecoResponse;
+import org.example.arch.dtos.endereco.EnderecoResumeResponse;
 import org.example.arch.dtos.endereco.EnderecoUpdateRequest;
 import org.example.arch.entities.Endereco;
+import org.example.arch.handler.exceptions.EnderecoInexistenteException;
 import org.example.arch.mappers.EnderecoMapper;
 import org.example.arch.repositories.EnderecoRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -25,22 +27,22 @@ public class EnderecoService {
     }
 
     public void atualizar(Long id, EnderecoUpdateRequest request) {
-        Endereco endereco = repository.findById(id).orElseThrow(RuntimeException::new);
+        Endereco endereco = repository.findById(id).orElseThrow(EnderecoInexistenteException::new);
         mapper.copyToEntity(request, endereco);
         repository.save(endereco);
     }
 
     public void excluir(Long id) {
-        repository.findById(id).orElseThrow(RuntimeException::new);
+        repository.findById(id).orElseThrow(EnderecoInexistenteException::new);
         repository.deleteById(id);
     }
 
-    public List<EnderecoResponse> buscarTodos() {
-        return repository.findAll().stream().map(mapper::toDto).toList();
+    public Page<EnderecoResumeResponse> buscarTodos(Pageable pageable) {
+        return repository.findAll(pageable).map(mapper::toResumeDto);
     }
 
     public EnderecoResponse buscarPorId(Long id) {
-        Endereco endereco = repository.findById(id).orElseThrow(RuntimeException::new);
+        Endereco endereco = repository.findById(id).orElseThrow(EnderecoInexistenteException::new);
         return mapper.toDto(endereco);
     }
 }
