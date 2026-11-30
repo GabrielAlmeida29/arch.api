@@ -1,15 +1,19 @@
 package org.example.arch.controllers;
 
+import jakarta.validation.Valid;
+
 import lombok.RequiredArgsConstructor;
 
 import org.example.arch.dtos.gerente.GerenteRequest;
 import org.example.arch.dtos.gerente.GerenteResponse;
+import org.example.arch.dtos.gerente.GerenteResumeResponse;
 import org.example.arch.dtos.gerente.GerenteUpdateRequest;
 import org.example.arch.services.GerenteService;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/gerentes")
@@ -19,14 +23,14 @@ public class GerenteController {
     public final GerenteService service;
 
     @PostMapping("/salvar")
-    public ResponseEntity<Void> salvar(@RequestBody GerenteRequest request) {
+    public ResponseEntity<Void> salvar(@Valid @RequestBody GerenteRequest request) {
         service.salvar(request);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Void> atualizar(
-            @PathVariable Long id, @RequestBody GerenteUpdateRequest request) {
+            @PathVariable Long id, @Valid @RequestBody GerenteUpdateRequest request) {
         service.atualizar(id, request);
         return ResponseEntity.ok().build();
     }
@@ -38,8 +42,9 @@ public class GerenteController {
     }
 
     @GetMapping
-    public ResponseEntity<List<GerenteResponse>> buscarTodos() {
-        return ResponseEntity.ok(service.buscarTodos());
+    public ResponseEntity<Page<GerenteResumeResponse>> buscarTodos(
+            @ParameterObject Pageable pageable) {
+        return ResponseEntity.ok(service.buscarTodos(pageable));
     }
 
     @GetMapping("/{id}")

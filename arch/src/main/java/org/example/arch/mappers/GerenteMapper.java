@@ -2,6 +2,7 @@ package org.example.arch.mappers;
 
 import org.example.arch.dtos.gerente.GerenteRequest;
 import org.example.arch.dtos.gerente.GerenteResponse;
+import org.example.arch.dtos.gerente.GerenteResumeResponse;
 import org.example.arch.dtos.gerente.GerenteUpdateRequest;
 import org.example.arch.entities.Gerente;
 import org.example.arch.entities.Loja;
@@ -24,6 +25,8 @@ public interface GerenteMapper {
 
     @Mapping(source = "lojas", target = "lojaIds")
     GerenteResponse toDto(Gerente entity);
+
+    GerenteResumeResponse toResumeDto(Gerente entity);
 
     default Long lojaParaId(Loja loja) {
         return loja == null ? null : loja.getId();

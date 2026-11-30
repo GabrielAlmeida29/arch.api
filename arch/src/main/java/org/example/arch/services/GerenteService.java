@@ -4,12 +4,17 @@ import lombok.RequiredArgsConstructor;
 
 import org.example.arch.dtos.gerente.GerenteRequest;
 import org.example.arch.dtos.gerente.GerenteResponse;
+import org.example.arch.dtos.gerente.GerenteResumeResponse;
 import org.example.arch.dtos.gerente.GerenteUpdateRequest;
 import org.example.arch.entities.Gerente;
 import org.example.arch.entities.Loja;
+import org.example.arch.handler.exceptions.GerenteInexistenteException;
+import org.example.arch.handler.exceptions.LojaInexistenteException;
 import org.example.arch.mappers.GerenteMapper;
 import org.example.arch.repositories.GerenteRepository;
 import org.example.arch.repositories.LojaRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,7 +38,7 @@ public class GerenteService {
     }
 
     public void atualizar(Long id, GerenteUpdateRequest request) {
-        Gerente gerente = repository.findById(id).orElseThrow(RuntimeException::new);
+        Gerente gerente = repository.findById(id).orElseThrow(GerenteInexistenteException::new);
         mapper.copyToEntity(request, gerente);
         if (request.getLojaIds() != null) {
             gerente.setLojas(buscarLojas(request.getLojaIds()));
@@ -42,16 +47,16 @@ public class GerenteService {
     }
 
     public void excluir(Long id) {
-        repository.findById(id).orElseThrow(RuntimeException::new);
+        repository.findById(id).orElseThrow(GerenteInexistenteException::new);
         repository.deleteById(id);
     }
 
-    public List<GerenteResponse> buscarTodos() {
-        return repository.findAll().stream().map(mapper::toDto).toList();
+    public Page<GerenteResumeResponse> buscarTodos(Pageable pageable) {
+        return repository.findAll(pageable).map(mapper::toResumeDto);
     }
 
     public GerenteResponse buscarPorId(Long id) {
-        Gerente gerente = repository.findById(id).orElseThrow(RuntimeException::new);
+        Gerente gerente = repository.findById(id).orElseThrow(GerenteInexistenteException::new);
         return mapper.toDto(gerente);
     }
 
@@ -62,7 +67,7 @@ public class GerenteService {
         List<Long> distintos = ids.stream().distinct().toList();
         List<Loja> lojas = lojaRepository.findAllById(distintos);
         if (lojas.size() != distintos.size()) {
-            throw new RuntimeException();
+            throw new LojaInexistenteException();
         }
         return new ArrayList<>(lojas);
     }
