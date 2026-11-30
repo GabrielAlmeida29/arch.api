@@ -9,6 +9,7 @@ import org.example.arch.handler.exceptions.EspecificadorInexistenteException;
 import org.example.arch.handler.exceptions.GerenteInexistenteException;
 import org.example.arch.handler.exceptions.LojaInexistenteException;
 import org.example.arch.handler.exceptions.PontoInexistenteException;
+import org.example.arch.handler.exceptions.UsuarioInexistenteException;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -55,6 +56,13 @@ class ResourceExceptionHandlerTest {
     void pontoInexistenteRetornaNotFound() {
         assertNotFound(
                 handler.pontoInexistente(new PontoInexistenteException()), "Ponto não encontrado");
+    }
+
+    @Test
+    void usuarioInexistenteRetornaNotFound() {
+        assertNotFound(
+                handler.usuarioInexistente(new UsuarioInexistenteException()),
+                "Usuário não encontrado");
     }
 
     private void assertNotFound(ResponseEntity<Error> response, String userMessage) {

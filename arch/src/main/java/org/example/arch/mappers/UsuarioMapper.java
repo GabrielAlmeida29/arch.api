@@ -2,6 +2,7 @@ package org.example.arch.mappers;
 
 import org.example.arch.dtos.usuario.UsuarioRequest;
 import org.example.arch.dtos.usuario.UsuarioResponse;
+import org.example.arch.dtos.usuario.UsuarioResumeResponse;
 import org.example.arch.dtos.usuario.UsuarioUpdateRequest;
 import org.example.arch.entities.Admin;
 import org.example.arch.entities.Especificador;
@@ -22,6 +23,9 @@ public interface UsuarioMapper {
 
     @Mapping(target = "tipo", expression = "java(tipoDe(entity))")
     UsuarioResponse toDto(Usuario entity);
+
+    @Mapping(target = "tipo", expression = "java(tipoDe(entity))")
+    UsuarioResumeResponse toResumeDto(Usuario entity);
 
     default String tipoDe(Usuario usuario) {
         if (usuario instanceof Admin) return "ADMIN";
