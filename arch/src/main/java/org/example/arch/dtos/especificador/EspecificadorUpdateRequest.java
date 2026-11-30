@@ -1,5 +1,11 @@
 package org.example.arch.dtos.especificador;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Positive;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -11,14 +17,24 @@ import java.time.LocalDate;
 @Getter
 @Setter
 public class EspecificadorUpdateRequest {
-    private String nome;
-    private String email;
-    private String senha;
+
+    @NotBlank private String nome;
+
+    @NotBlank @Email private String email;
+
+    @NotBlank private String senha;
+
     private boolean ativo;
-    private TipoDocumento tipoDocumento;
-    private String telefone;
-    private LocalDate dataDeNascimento;
-    private Long enderecoId;
-    private String escritorio;
-    private Categoria categoria;
+
+    @NotNull private TipoDocumento tipoDocumento;
+
+    @NotBlank private String telefone;
+
+    @NotNull @Past private LocalDate dataDeNascimento;
+
+    @Positive private Long enderecoId;
+
+    @NotBlank private String escritorio;
+
+    @NotNull private Categoria categoria;
 }
