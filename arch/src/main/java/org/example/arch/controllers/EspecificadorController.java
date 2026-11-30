@@ -4,8 +4,11 @@ import lombok.RequiredArgsConstructor;
 
 import org.example.arch.dtos.especificador.EspecificadorRequest;
 import org.example.arch.dtos.especificador.EspecificadorResponse;
+import org.example.arch.dtos.especificador.EspecificadorResumeResponse;
 import org.example.arch.dtos.especificador.EspecificadorUpdateRequest;
 import org.example.arch.services.EspecificadorService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -38,8 +41,8 @@ public class EspecificadorController {
     }
 
     @GetMapping
-    public ResponseEntity<List<EspecificadorResponse>> buscarTodos() {
-        return ResponseEntity.ok(service.buscarTodos());
+    public ResponseEntity<Page<EspecificadorResumeResponse>> buscarTodos(Pageable pageable) {
+        return ResponseEntity.ok(service.buscarTodos(pageable));
     }
 
     @GetMapping("/{id}")
