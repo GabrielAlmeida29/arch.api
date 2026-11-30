@@ -8,6 +8,7 @@ import org.example.arch.handler.exceptions.EnderecoInexistenteException;
 import org.example.arch.handler.exceptions.EspecificadorInexistenteException;
 import org.example.arch.handler.exceptions.GerenteInexistenteException;
 import org.example.arch.handler.exceptions.LojaInexistenteException;
+import org.example.arch.handler.exceptions.PontoInexistenteException;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -48,6 +49,12 @@ class ResourceExceptionHandlerTest {
         assertNotFound(
                 handler.enderecoInexistente(new EnderecoInexistenteException()),
                 "Endereço não encontrado");
+    }
+
+    @Test
+    void pontoInexistenteRetornaNotFound() {
+        assertNotFound(
+                handler.pontoInexistente(new PontoInexistenteException()), "Ponto não encontrado");
     }
 
     private void assertNotFound(ResponseEntity<Error> response, String userMessage) {

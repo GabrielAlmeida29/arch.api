@@ -1,15 +1,18 @@
 package org.example.arch.controllers;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 import org.example.arch.dtos.ponto.PontoRequest;
 import org.example.arch.dtos.ponto.PontoResponse;
+import org.example.arch.dtos.ponto.PontoResumeResponse;
 import org.example.arch.dtos.ponto.PontoUpdateRequest;
 import org.example.arch.services.PontoService;
+import org.springdoc.core.annotations.ParameterObject;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 @RestController
 @RequestMapping("/pontos")
@@ -19,14 +22,14 @@ public class PontoController {
     public final PontoService service;
 
     @PostMapping("/salvar")
-    public ResponseEntity<Void> salvar(@RequestBody PontoRequest request) {
+    public ResponseEntity<Void> salvar(@Valid @RequestBody PontoRequest request) {
         service.salvar(request);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Void> atualizar(
-            @PathVariable Long id, @RequestBody PontoUpdateRequest request) {
+            @PathVariable Long id, @Valid @RequestBody PontoUpdateRequest request) {
         service.atualizar(id, request);
         return ResponseEntity.ok().build();
     }
@@ -38,8 +41,9 @@ public class PontoController {
     }
 
     @GetMapping
-    public ResponseEntity<List<PontoResponse>> buscarTodos() {
-        return ResponseEntity.ok(service.buscarTodos());
+    public ResponseEntity<Page<PontoResumeResponse>> buscarTodos(
+            @ParameterObject Pageable pageable) {
+        return ResponseEntity.ok(service.buscarTodos(pageable));
     }
 
     @GetMapping("/{id}")

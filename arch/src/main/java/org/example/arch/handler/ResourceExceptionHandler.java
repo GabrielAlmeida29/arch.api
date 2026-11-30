@@ -92,6 +92,11 @@ public class ResourceExceptionHandler {
         return notFound(ex, "Endereço não encontrado");
     }
 
+    @ExceptionHandler(PontoInexistenteException.class)
+    public ResponseEntity<Error> pontoInexistente(PontoInexistenteException ex) {
+        return notFound(ex, "Ponto não encontrado");
+    }
+
     private ResponseEntity<Error> notFound(RuntimeException ex, String userMessage) {
         HttpStatus status = HttpStatus.NOT_FOUND;
         Error error = new Error();

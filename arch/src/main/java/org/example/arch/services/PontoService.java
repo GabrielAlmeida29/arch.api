@@ -4,14 +4,17 @@ import lombok.RequiredArgsConstructor;
 
 import org.example.arch.dtos.ponto.PontoRequest;
 import org.example.arch.dtos.ponto.PontoResponse;
+import org.example.arch.dtos.ponto.PontoResumeResponse;
 import org.example.arch.dtos.ponto.PontoUpdateRequest;
 import org.example.arch.entities.Ponto;
+import org.example.arch.handler.exceptions.EspecificadorInexistenteException;
+import org.example.arch.handler.exceptions.PontoInexistenteException;
 import org.example.arch.mappers.PontoMapper;
 import org.example.arch.repositories.EspecificadorRepository;
 import org.example.arch.repositories.PontoRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -26,33 +29,33 @@ public class PontoService {
         ponto.setEspecificador(
                 especificadorRepository
                         .findById(request.getEspecificadorId())
-                        .orElseThrow(RuntimeException::new));
+                        .orElseThrow(EspecificadorInexistenteException::new));
         repository.save(ponto);
     }
 
     public void atualizar(Long id, PontoUpdateRequest request) {
-        Ponto ponto = repository.findById(id).orElseThrow(RuntimeException::new);
+        Ponto ponto = repository.findById(id).orElseThrow(PontoInexistenteException::new);
         mapper.copyToEntity(request, ponto);
         if (request.getEspecificadorId() != null) {
             ponto.setEspecificador(
                     especificadorRepository
                             .findById(request.getEspecificadorId())
-                            .orElseThrow(RuntimeException::new));
+                            .orElseThrow(EspecificadorInexistenteException::new));
         }
         repository.save(ponto);
     }
 
     public void excluir(Long id) {
-        repository.findById(id).orElseThrow(RuntimeException::new);
+        repository.findById(id).orElseThrow(PontoInexistenteException::new);
         repository.deleteById(id);
     }
 
-    public List<PontoResponse> buscarTodos() {
-        return repository.findAll().stream().map(mapper::toDto).toList();
+    public Page<PontoResumeResponse> buscarTodos(Pageable pageable) {
+        return repository.findAll(pageable).map(mapper::toResumeDto);
     }
 
     public PontoResponse buscarPorId(Long id) {
-        Ponto ponto = repository.findById(id).orElseThrow(RuntimeException::new);
+        Ponto ponto = repository.findById(id).orElseThrow(PontoInexistenteException::new);
         return mapper.toDto(ponto);
     }
 }
