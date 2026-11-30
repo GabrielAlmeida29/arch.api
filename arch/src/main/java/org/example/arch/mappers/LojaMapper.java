@@ -2,6 +2,7 @@ package org.example.arch.mappers;
 
 import org.example.arch.dtos.loja.LojaRequest;
 import org.example.arch.dtos.loja.LojaResponse;
+import org.example.arch.dtos.loja.LojaResumeResponse;
 import org.example.arch.dtos.loja.LojaUpdateRequest;
 import org.example.arch.entities.Loja;
 import org.mapstruct.Mapper;
@@ -23,4 +24,6 @@ public interface LojaMapper {
 
     @Mapping(source = "endereco.id", target = "enderecoId")
     LojaResponse toDto(Loja entity);
+
+    LojaResumeResponse toResumeDto(Loja entity);
 }

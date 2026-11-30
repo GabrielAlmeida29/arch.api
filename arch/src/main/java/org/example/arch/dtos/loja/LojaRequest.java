@@ -1,14 +1,24 @@
 package org.example.arch.dtos.loja;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
 public class LojaRequest {
-    private String nome;
-    private String cnpj;
-    private String email;
-    private Long enderecoId;
+
+    @NotBlank private String nome;
+
+    @NotBlank private String cnpj;
+
+    @NotBlank @Email private String email;
+
+    @NotNull @Positive private Long enderecoId;
+
     private boolean status;
 }

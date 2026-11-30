@@ -1,15 +1,19 @@
 package org.example.arch.controllers;
 
+import jakarta.validation.Valid;
+
 import lombok.RequiredArgsConstructor;
 
 import org.example.arch.dtos.loja.LojaRequest;
 import org.example.arch.dtos.loja.LojaResponse;
+import org.example.arch.dtos.loja.LojaResumeResponse;
 import org.example.arch.dtos.loja.LojaUpdateRequest;
 import org.example.arch.services.LojaService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/lojas")
@@ -19,14 +23,14 @@ public class LojaController {
     public final LojaService service;
 
     @PostMapping("/salvar")
-    public ResponseEntity<Void> salvar(@RequestBody LojaRequest request) {
+    public ResponseEntity<Void> salvar(@Valid @RequestBody LojaRequest request) {
         service.salvar(request);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Void> atualizar(
-            @PathVariable Long id, @RequestBody LojaUpdateRequest request) {
+            @PathVariable Long id, @Valid @RequestBody LojaUpdateRequest request) {
         service.atualizar(id, request);
         return ResponseEntity.ok().build();
     }
@@ -38,8 +42,8 @@ public class LojaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<LojaResponse>> buscarTodos() {
-        return ResponseEntity.ok(service.buscarTodos());
+    public ResponseEntity<Page<LojaResumeResponse>> buscarTodos(Pageable pageable) {
+        return ResponseEntity.ok(service.buscarTodos(pageable));
     }
 
     @GetMapping("/{id}")
