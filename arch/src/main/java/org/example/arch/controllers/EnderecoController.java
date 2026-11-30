@@ -30,7 +30,7 @@ public class EnderecoController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Void> atualizar(
-            @Valid @PathVariable Long id, @RequestBody EnderecoUpdateRequest request) {
+             @PathVariable Long id, @Valid @RequestBody EnderecoUpdateRequest request) {
         service.atualizar(id, request);
         return ResponseEntity.ok().build();
     }

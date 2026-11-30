@@ -23,14 +23,14 @@ public class AdminController {
     private final AdminService service;
 
     @PostMapping("/salvar")
-    public ResponseEntity<Void> salvar(@RequestBody AdminRequest request) {
+    public ResponseEntity<Void> salvar(@Valid @RequestBody AdminRequest request) {
         service.salvar(request);
         return ResponseEntity.ok().build();
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<Void> atualizar(
-            @Valid @PathVariable Long id, @RequestBody AdminUpdateRequest request) {
+            @PathVariable Long id, @Valid @RequestBody AdminUpdateRequest request) {
         service.atualizar(id, request);
         return ResponseEntity.ok().build();
     }

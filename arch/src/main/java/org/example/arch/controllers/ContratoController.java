@@ -30,7 +30,7 @@ public class ContratoController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Void> atualizar(
-            @Valid @PathVariable Long id, @RequestBody ContratoUpdateRequest request) {
+            @PathVariable Long id, @Valid @RequestBody ContratoUpdateRequest request) {
         service.atualizar(id, request);
         return ResponseEntity.ok().build();
     }
