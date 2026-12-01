@@ -7,7 +7,7 @@ import org.example.arch.dtos.endereco.EnderecoResponse;
 import org.example.arch.dtos.endereco.EnderecoResumeResponse;
 import org.example.arch.dtos.endereco.EnderecoUpdateRequest;
 import org.example.arch.entities.Endereco;
-import org.example.arch.handler.exceptions.EnderecoInexistenteException;
+import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.EnderecoMapper;
 import org.example.arch.repositories.EnderecoRepository;
 import org.springframework.data.domain.Page;
@@ -27,13 +27,15 @@ public class EnderecoService {
     }
 
     public void atualizar(Long id, EnderecoUpdateRequest request) {
-        Endereco endereco = repository.findById(id).orElseThrow(EnderecoInexistenteException::new);
+        Endereco endereco = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Endereço não encontrado"));
         mapper.copyToEntity(request, endereco);
         repository.save(endereco);
     }
 
     public void excluir(Long id) {
-        repository.findById(id).orElseThrow(EnderecoInexistenteException::new);
+        repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Endereço não encontrado"));
         repository.deleteById(id);
     }
 
@@ -42,7 +44,8 @@ public class EnderecoService {
     }
 
     public EnderecoResponse buscarPorId(Long id) {
-        Endereco endereco = repository.findById(id).orElseThrow(EnderecoInexistenteException::new);
+        Endereco endereco = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Endereço não encontrado"));
         return mapper.toDto(endereco);
     }
 }

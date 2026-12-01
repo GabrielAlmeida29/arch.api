@@ -7,16 +7,13 @@ import org.example.arch.dtos.loja.LojaResponse;
 import org.example.arch.dtos.loja.LojaResumeResponse;
 import org.example.arch.dtos.loja.LojaUpdateRequest;
 import org.example.arch.entities.Loja;
-import org.example.arch.handler.exceptions.EnderecoInexistenteException;
-import org.example.arch.handler.exceptions.LojaInexistenteException;
+import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.LojaMapper;
 import org.example.arch.repositories.EnderecoRepository;
 import org.example.arch.repositories.LojaRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-
-import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -32,25 +29,27 @@ public class LojaService {
             loja.setEndereco(
                     enderecoRepository
                             .findById(request.getEnderecoId())
-                            .orElseThrow(EnderecoInexistenteException::new));
+                            .orElseThrow(() -> new RecursoNaoEncontradoException("Endereço não encontrado")));
         }
         repository.save(loja);
     }
 
     public void atualizar(Long id, LojaUpdateRequest request) {
-        Loja loja = repository.findById(id).orElseThrow(LojaInexistenteException::new);
+        Loja loja = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Loja não encontrada"));
         mapper.copyToEntity(request, loja);
         if (request.getEnderecoId() != null) {
             loja.setEndereco(
                     enderecoRepository
                             .findById(request.getEnderecoId())
-                            .orElseThrow(EnderecoInexistenteException::new));
+                            .orElseThrow(() -> new RecursoNaoEncontradoException("Endereço não encontrado")));
         }
         repository.save(loja);
     }
 
     public void excluir(Long id) {
-        Loja loja = repository.findById(id).orElseThrow(LojaInexistenteException::new);
+        Loja loja = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Loja não encontrada"));
         repository.delete(loja);
     }
 
@@ -59,7 +58,8 @@ public class LojaService {
     }
 
     public LojaResponse buscarPorId(Long id) {
-        Loja loja = repository.findById(id).orElseThrow(LojaInexistenteException::new);
+        Loja loja = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Loja não encontrada"));
         return mapper.toDto(loja);
     }
 }

@@ -7,8 +7,7 @@ import org.example.arch.dtos.ponto.PontoResponse;
 import org.example.arch.dtos.ponto.PontoResumeResponse;
 import org.example.arch.dtos.ponto.PontoUpdateRequest;
 import org.example.arch.entities.Ponto;
-import org.example.arch.handler.exceptions.EspecificadorInexistenteException;
-import org.example.arch.handler.exceptions.PontoInexistenteException;
+import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.PontoMapper;
 import org.example.arch.repositories.EspecificadorRepository;
 import org.example.arch.repositories.PontoRepository;
@@ -29,24 +28,26 @@ public class PontoService {
         ponto.setEspecificador(
                 especificadorRepository
                         .findById(request.getEspecificadorId())
-                        .orElseThrow(EspecificadorInexistenteException::new));
+                        .orElseThrow(() -> new RecursoNaoEncontradoException("Especificador não encontrado")));
         repository.save(ponto);
     }
 
     public void atualizar(Long id, PontoUpdateRequest request) {
-        Ponto ponto = repository.findById(id).orElseThrow(PontoInexistenteException::new);
+        Ponto ponto = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Ponto não encontrado"));
         mapper.copyToEntity(request, ponto);
         if (request.getEspecificadorId() != null) {
             ponto.setEspecificador(
                     especificadorRepository
                             .findById(request.getEspecificadorId())
-                            .orElseThrow(EspecificadorInexistenteException::new));
+                            .orElseThrow(() -> new RecursoNaoEncontradoException("Especificador não encontrado")));
         }
         repository.save(ponto);
     }
 
     public void excluir(Long id) {
-        repository.findById(id).orElseThrow(PontoInexistenteException::new);
+        repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Ponto não encontrado"));
         repository.deleteById(id);
     }
 
@@ -55,7 +56,8 @@ public class PontoService {
     }
 
     public PontoResponse buscarPorId(Long id) {
-        Ponto ponto = repository.findById(id).orElseThrow(PontoInexistenteException::new);
+        Ponto ponto = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Ponto não encontrado"));
         return mapper.toDto(ponto);
     }
 }

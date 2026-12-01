@@ -8,8 +8,7 @@ import org.example.arch.dtos.gerente.GerenteResumeResponse;
 import org.example.arch.dtos.gerente.GerenteUpdateRequest;
 import org.example.arch.entities.Gerente;
 import org.example.arch.entities.Loja;
-import org.example.arch.handler.exceptions.GerenteInexistenteException;
-import org.example.arch.handler.exceptions.LojaInexistenteException;
+import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.GerenteMapper;
 import org.example.arch.repositories.GerenteRepository;
 import org.example.arch.repositories.LojaRepository;
@@ -38,7 +37,8 @@ public class GerenteService {
     }
 
     public void atualizar(Long id, GerenteUpdateRequest request) {
-        Gerente gerente = repository.findById(id).orElseThrow(GerenteInexistenteException::new);
+        Gerente gerente = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Gerente não encontrado"));
         mapper.copyToEntity(request, gerente);
         if (request.getLojaIds() != null) {
             gerente.setLojas(buscarLojas(request.getLojaIds()));
@@ -47,7 +47,8 @@ public class GerenteService {
     }
 
     public void excluir(Long id) {
-        repository.findById(id).orElseThrow(GerenteInexistenteException::new);
+        repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Gerente não encontrado"));
         repository.deleteById(id);
     }
 
@@ -56,7 +57,8 @@ public class GerenteService {
     }
 
     public GerenteResponse buscarPorId(Long id) {
-        Gerente gerente = repository.findById(id).orElseThrow(GerenteInexistenteException::new);
+        Gerente gerente = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Gerente não encontrado"));
         return mapper.toDto(gerente);
     }
 
@@ -67,7 +69,7 @@ public class GerenteService {
         List<Long> distintos = ids.stream().distinct().toList();
         List<Loja> lojas = lojaRepository.findAllById(distintos);
         if (lojas.size() != distintos.size()) {
-            throw new LojaInexistenteException();
+            throw new RecursoNaoEncontradoException("Loja não encontrada");
         }
         return new ArrayList<>(lojas);
     }

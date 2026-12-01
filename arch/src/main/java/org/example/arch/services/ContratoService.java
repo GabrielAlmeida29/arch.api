@@ -8,10 +8,7 @@ import org.example.arch.dtos.contrato.ContratoResumeResponse;
 import org.example.arch.dtos.contrato.ContratoUpdateRequest;
 import org.example.arch.entities.Contrato;
 import org.example.arch.enums.ContratoStatus;
-import org.example.arch.handler.exceptions.ContratoInexistenteException;
-import org.example.arch.handler.exceptions.EspecificadorInexistenteException;
-import org.example.arch.handler.exceptions.GerenteInexistenteException;
-import org.example.arch.handler.exceptions.LojaInexistenteException;
+import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.ContratoMapper;
 import org.example.arch.repositories.ContratoRepository;
 import org.example.arch.repositories.EspecificadorRepository;
@@ -38,41 +35,43 @@ public class ContratoService {
         contrato.setLoja(
                 lojaRepository
                         .findById(request.getLojaId())
-                        .orElseThrow(LojaInexistenteException::new));
+                        .orElseThrow(() -> new RecursoNaoEncontradoException("Loja não encontrada")));
         contrato.setEspecificador(
                 especificadorRepository
                         .findById(request.getEspecificadorId())
-                        .orElseThrow(EspecificadorInexistenteException::new));
+                        .orElseThrow(() -> new RecursoNaoEncontradoException("Especificador não encontrado")));
         contrato.setGerente(
                 gerenteRepository
                         .findById(request.getGerenteId())
-                        .orElseThrow(GerenteInexistenteException::new));
+                        .orElseThrow(() -> new RecursoNaoEncontradoException("Gerente não encontrado")));
         contrato.setStatus(ContratoStatus.PENDENTE);
         contrato.setDataCriacao(LocalDateTime.now());
         contrato.setUltimaAlteracao(LocalDateTime.now());
+
         repository.save(contrato);
     }
 
     public void atualizar(Long id, ContratoUpdateRequest request) {
-        Contrato contrato = repository.findById(id).orElseThrow(ContratoInexistenteException::new);
+        Contrato contrato = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Contrato não encontrado"));
         mapper.copyToEntity(request, contrato);
         if (request.getLojaId() != null) {
             contrato.setLoja(
                     lojaRepository
                             .findById(request.getLojaId())
-                            .orElseThrow(LojaInexistenteException::new));
+                            .orElseThrow(() -> new RecursoNaoEncontradoException("Loja não encontrada")));
         }
         if (request.getEspecificadorId() != null) {
             contrato.setEspecificador(
                     especificadorRepository
                             .findById(request.getEspecificadorId())
-                            .orElseThrow(EspecificadorInexistenteException::new));
+                            .orElseThrow(() -> new RecursoNaoEncontradoException("Especificador não encontrado")));
         }
         if (request.getGerenteId() != null) {
             contrato.setGerente(
                     gerenteRepository
                             .findById(request.getGerenteId())
-                            .orElseThrow(GerenteInexistenteException::new));
+                            .orElseThrow(() -> new RecursoNaoEncontradoException("Gerente não encontrado")));
         }
         contrato.setUltimaAlteracao(LocalDateTime.now());
         if (request.getStatus() == ContratoStatus.APROVADO) {
@@ -82,7 +81,8 @@ public class ContratoService {
     }
 
     public void excluir(Long id) {
-        repository.findById(id).orElseThrow(ContratoInexistenteException::new);
+        repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Contrato não encontrado"));
         repository.deleteById(id);
     }
 
@@ -91,7 +91,8 @@ public class ContratoService {
     }
 
     public ContratoResponse buscarPorId(Long id) {
-        Contrato contrato = repository.findById(id).orElseThrow(ContratoInexistenteException::new);
+        Contrato contrato = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Contrato não encontrado"));
         return mapper.toDto(contrato);
     }
 }

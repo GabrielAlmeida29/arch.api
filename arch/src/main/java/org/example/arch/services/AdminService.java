@@ -7,7 +7,7 @@ import org.example.arch.dtos.admin.AdminResponse;
 import org.example.arch.dtos.admin.AdminResumeResponse;
 import org.example.arch.dtos.admin.AdminUpdateRequest;
 import org.example.arch.entities.Admin;
-import org.example.arch.handler.exceptions.AdminInexistenteException;
+import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.AdminMapper;
 import org.example.arch.repositories.AdminRepository;
 import org.springframework.data.domain.Page;
@@ -27,13 +27,13 @@ public class AdminService {
     }
 
     public void atualizar(Long id, AdminUpdateRequest request) {
-        Admin admin = repository.findById(id).orElseThrow(AdminInexistenteException::new);
+        Admin admin = repository.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException("Admin não encontrado"));
         mapper.copyToEntity(request, admin);
         repository.save(admin);
     }
 
     public void excluir(Long id) {
-        repository.findById(id).orElseThrow(AdminInexistenteException::new);
+        repository.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException("Admin não encontrado"));
         repository.deleteById(id);
     }
 
@@ -42,7 +42,7 @@ public class AdminService {
     }
 
     public AdminResponse buscarPorId(Long id) {
-        Admin admin = repository.findById(id).orElseThrow(AdminInexistenteException::new);
+        Admin admin = repository.findById(id).orElseThrow(() -> new RecursoNaoEncontradoException("Admin não encontrado"));
         return mapper.toDto(admin);
     }
 }

@@ -7,7 +7,7 @@ import org.example.arch.dtos.usuario.UsuarioResponse;
 import org.example.arch.dtos.usuario.UsuarioResumeResponse;
 import org.example.arch.dtos.usuario.UsuarioUpdateRequest;
 import org.example.arch.entities.Usuario;
-import org.example.arch.handler.exceptions.UsuarioInexistenteException;
+import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.UsuarioMapper;
 import org.example.arch.repositories.UserRepository;
 import org.springframework.data.domain.Page;
@@ -27,13 +27,15 @@ public class UsuarioService {
     }
 
     public void atualizar(Long id, UsuarioUpdateRequest request) {
-        Usuario usuario = repository.findById(id).orElseThrow(UsuarioInexistenteException::new);
+        Usuario usuario = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
         mapper.copyToEntity(request, usuario);
         repository.save(usuario);
     }
 
     public void excluir(Long id) {
-        repository.findById(id).orElseThrow(UsuarioInexistenteException::new);
+        repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
         repository.deleteById(id);
     }
 
@@ -42,7 +44,8 @@ public class UsuarioService {
     }
 
     public UsuarioResponse buscarPorId(Long id) {
-        Usuario usuario = repository.findById(id).orElseThrow(UsuarioInexistenteException::new);
+        Usuario usuario = repository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário não encontrado"));
         return mapper.toDto(usuario);
     }
 }
