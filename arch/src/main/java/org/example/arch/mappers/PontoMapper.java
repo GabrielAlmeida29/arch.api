@@ -12,7 +12,6 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface PontoMapper {
 
-    @Mapping(target = "id", ignore = true)
     @Mapping(target = "especificador", ignore = true)
     Ponto toEntity(PontoRequest request);
 

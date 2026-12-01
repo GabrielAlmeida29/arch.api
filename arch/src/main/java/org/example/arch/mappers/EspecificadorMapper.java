@@ -12,16 +12,8 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface EspecificadorMapper {
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "endereco", ignore = true)
-    @Mapping(target = "contratos", ignore = true)
-    @Mapping(target = "saldo", ignore = true)
     Especificador toEntity(EspecificadorRequest request);
 
-    @Mapping(target = "id", ignore = true)
-    @Mapping(target = "endereco", ignore = true)
-    @Mapping(target = "contratos", ignore = true)
-    @Mapping(target = "saldo", ignore = true)
     void copyToEntity(EspecificadorUpdateRequest resquest, @MappingTarget Especificador entity);
 
     @Mapping(source = "endereco.id", target = "enderecoId")

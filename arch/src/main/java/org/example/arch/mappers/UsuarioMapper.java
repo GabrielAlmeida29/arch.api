@@ -15,7 +15,6 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface UsuarioMapper {
 
-    @Mapping(target = "id", ignore = true)
     Usuario toEntity(UsuarioRequest request);
 
     @Mapping(target = "id", ignore = true)

@@ -12,7 +12,6 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface EnderecoMapper {
 
-    @Mapping(target = "id", ignore = true)
     Endereco toEntity(EnderecoRequest request);
 
     void copyToEntity(EnderecoUpdateRequest resquest, @MappingTarget Endereco entity);

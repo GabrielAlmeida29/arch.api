@@ -13,7 +13,6 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface GerenteMapper {
 
-    @Mapping(target = "id", ignore = true)
     @Mapping(target = "lojas", ignore = true)
     @Mapping(target = "contratos", ignore = true)
     Gerente toEntity(GerenteRequest request);

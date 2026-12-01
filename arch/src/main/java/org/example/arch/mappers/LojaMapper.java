@@ -12,7 +12,6 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface LojaMapper {
 
-    @Mapping(target = "id", ignore = true)
     @Mapping(target = "endereco", ignore = true)
     @Mapping(target = "contratos", ignore = true)
     Loja toEntity(LojaRequest request);

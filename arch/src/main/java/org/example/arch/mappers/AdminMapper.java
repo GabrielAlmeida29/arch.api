@@ -12,7 +12,6 @@ import org.mapstruct.MappingTarget;
 @Mapper(componentModel = "spring")
 public interface AdminMapper {
 
-    @Mapping(target = "id", ignore = true)
     Admin toEntity(AdminRequest request);
 
     void copyToEntity(AdminUpdateRequest resquest, @MappingTarget Admin entity);
