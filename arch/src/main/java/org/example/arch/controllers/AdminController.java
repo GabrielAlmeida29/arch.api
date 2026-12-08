@@ -3,11 +3,7 @@ package org.example.arch.controllers;
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
-
-import org.example.arch.dtos.admin.AdminRequest;
-import org.example.arch.dtos.admin.AdminResponse;
-import org.example.arch.dtos.admin.AdminResumeResponse;
-import org.example.arch.dtos.admin.AdminUpdateRequest;
+import org.example.arch.dtos.admin.*;
 import org.example.arch.services.AdminService;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
@@ -42,9 +38,9 @@ public class AdminController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<AdminResumeResponse>> buscarTodos(
+    public ResponseEntity<Page<AdminResumeResponse>> buscarTodos(@ParameterObject AdminFiltro filtro,
             @ParameterObject Pageable pageable) {
-        return ResponseEntity.ok(service.buscarTodos(pageable));
+        return ResponseEntity.ok(service.buscarTodos(filtro, pageable));
     }
 
     @GetMapping("/{id}")
