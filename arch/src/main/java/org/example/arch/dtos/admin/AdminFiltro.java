@@ -9,5 +9,5 @@ public class AdminFiltro {
     private Long id;
     private String nome;
     private String email;
-    private boolean ativo;
+    private Boolean ativo;
 }
