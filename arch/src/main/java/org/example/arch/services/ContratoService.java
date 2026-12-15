@@ -1,11 +1,7 @@
 package org.example.arch.services;
 
 import lombok.RequiredArgsConstructor;
-
-import org.example.arch.dtos.contrato.ContratoRequest;
-import org.example.arch.dtos.contrato.ContratoResponse;
-import org.example.arch.dtos.contrato.ContratoResumeResponse;
-import org.example.arch.dtos.contrato.ContratoUpdateRequest;
+import org.example.arch.dtos.contrato.*;
 import org.example.arch.entities.Contrato;
 import org.example.arch.enums.ContratoStatus;
 import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
@@ -14,6 +10,8 @@ import org.example.arch.repositories.ContratoRepository;
 import org.example.arch.repositories.EspecificadorRepository;
 import org.example.arch.repositories.GerenteRepository;
 import org.example.arch.repositories.LojaRepository;
+import org.example.arch.specifications.AdminSpecification;
+import org.example.arch.specifications.ContratoSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -86,8 +84,8 @@ public class ContratoService {
         repository.deleteById(id);
     }
 
-    public Page<ContratoResumeResponse> buscarTodos(Pageable pageable) {
-        return repository.findAll(pageable).map(object -> mapper.toResumeDto(object));
+    public Page<ContratoResumeResponse> buscarTodos(ContratoFiltro filtro, Pageable pageable) {
+        return repository.findAll(ContratoSpecification.comFiltro(filtro), pageable).map(mapper::toResumeDto);
     }
 
     public ContratoResponse buscarPorId(Long id) {
