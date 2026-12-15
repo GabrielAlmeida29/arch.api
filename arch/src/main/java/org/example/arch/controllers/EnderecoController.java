@@ -3,11 +3,7 @@ package org.example.arch.controllers;
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
-
-import org.example.arch.dtos.endereco.EnderecoRequest;
-import org.example.arch.dtos.endereco.EnderecoResponse;
-import org.example.arch.dtos.endereco.EnderecoResumeResponse;
-import org.example.arch.dtos.endereco.EnderecoUpdateRequest;
+import org.example.arch.dtos.endereco.*;
 import org.example.arch.services.EnderecoService;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
@@ -42,9 +38,9 @@ public class EnderecoController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<EnderecoResumeResponse>> buscarTodos(
+    public ResponseEntity<Page<EnderecoResumeResponse>> buscarTodos(@ParameterObject EnderecoFiltro filtro,
             @ParameterObject Pageable pageable) {
-        return ResponseEntity.ok(service.buscarTodos(pageable));
+        return ResponseEntity.ok(service.buscarTodos(filtro, pageable));
     }
 
     @GetMapping("/{id}")
