@@ -6,7 +6,6 @@ import org.example.arch.dtos.endereco.EnderecoResumeResponse;
 import org.example.arch.dtos.endereco.EnderecoUpdateRequest;
 import org.example.arch.entities.Endereco;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")

@@ -1,12 +1,16 @@
 package org.example.arch.specifications;
 
-import org.example.arch.dtos.admin.AdminFiltro;
 import org.example.arch.dtos.endereco.EnderecoFiltro;
-import org.example.arch.entities.Admin;
 import org.example.arch.entities.Endereco;
 import org.springframework.data.jpa.domain.Specification;
 
 public class EnderecoSpecification {
+
+    public static Specification<Endereco> id(Long id) {
+        if (id == null) return Specification.unrestricted();
+        return (root, query, cb) ->
+                cb.equal(root.get("id"), id);
+    }
 
     public static Specification<Endereco> rua(String rua){
         if (rua == null || rua.isBlank()) return Specification.unrestricted();
@@ -40,6 +44,7 @@ public class EnderecoSpecification {
 
     public static Specification<Endereco> comFiltro(EnderecoFiltro filtro) {
         return Specification.allOf(
+                id(filtro.getId()),
                 rua(filtro.getRua()),
                 numero(filtro.getNumero()),
                 cidade(filtro.getCidade()),

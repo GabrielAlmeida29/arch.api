@@ -6,7 +6,6 @@ import org.example.arch.dtos.admin.AdminResumeResponse;
 import org.example.arch.dtos.admin.AdminUpdateRequest;
 import org.example.arch.entities.Admin;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")

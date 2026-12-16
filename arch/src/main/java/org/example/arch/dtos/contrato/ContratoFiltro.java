@@ -1,6 +1,5 @@
 package org.example.arch.dtos.contrato;
 
-import com.fasterxml.jackson.annotation.ObjectIdGenerators;
 import lombok.Getter;
 import lombok.Setter;
 import org.example.arch.enums.ContratoStatus;

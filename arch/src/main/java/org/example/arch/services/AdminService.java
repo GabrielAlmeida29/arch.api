@@ -1,7 +1,11 @@
 package org.example.arch.services;
 
 import lombok.RequiredArgsConstructor;
-import org.example.arch.dtos.admin.*;
+import org.example.arch.dtos.admin.AdminFiltro;
+import org.example.arch.dtos.admin.AdminRequest;
+import org.example.arch.dtos.admin.AdminResponse;
+import org.example.arch.dtos.admin.AdminResumeResponse;
+import org.example.arch.dtos.admin.AdminUpdateRequest;
 import org.example.arch.entities.Admin;
 import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.AdminMapper;

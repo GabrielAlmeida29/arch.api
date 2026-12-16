@@ -1,7 +1,7 @@
 package org.example.arch.services;
 
 import lombok.RequiredArgsConstructor;
-
+import org.example.arch.dtos.especificador.EspecificadorFiltro;
 import org.example.arch.dtos.especificador.EspecificadorRequest;
 import org.example.arch.dtos.especificador.EspecificadorResponse;
 import org.example.arch.dtos.especificador.EspecificadorResumeResponse;
@@ -11,6 +11,7 @@ import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.EspecificadorMapper;
 import org.example.arch.repositories.EnderecoRepository;
 import org.example.arch.repositories.EspecificadorRepository;
+import org.example.arch.specifications.EspecificadorSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -53,8 +54,8 @@ public class EspecificadorService {
         repository.deleteById(id);
     }
 
-    public Page<EspecificadorResumeResponse> buscarTodos(Pageable pageable) {
-        return repository.findAll(pageable).map(mapper::toResumeDto);
+    public Page<EspecificadorResumeResponse> buscarTodos(EspecificadorFiltro filtro, Pageable pageable) {
+        return repository.findAll(EspecificadorSpecification.comFiltro(filtro), pageable).map(mapper::toResumeDto);
     }
 
     public EspecificadorResponse buscarPorId(Long id) {

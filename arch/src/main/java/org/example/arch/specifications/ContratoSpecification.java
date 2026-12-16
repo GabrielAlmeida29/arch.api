@@ -1,8 +1,6 @@
 package org.example.arch.specifications;
 
-import org.example.arch.dtos.admin.AdminFiltro;
 import org.example.arch.dtos.contrato.ContratoFiltro;
-import org.example.arch.entities.Admin;
 import org.example.arch.entities.Contrato;
 import org.example.arch.enums.ContratoStatus;
 import org.springframework.data.jpa.domain.Specification;
@@ -11,6 +9,12 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class ContratoSpecification {
+
+    public static Specification<Contrato> id(Long id) {
+        if (id == null) return Specification.unrestricted();
+        return (root, query, cb) ->
+                cb.equal(root.get("id"), id);
+    }
 
     private static Specification<Contrato> maiorOuIgual(String campo, BigDecimal min) {
         if (min == null) return Specification.unrestricted();
@@ -68,6 +72,7 @@ public class ContratoSpecification {
 
     public static Specification<Contrato> comFiltro(ContratoFiltro filtro) {
         return Specification.allOf(
+                id(filtro.getId()),
                 maiorOuIgual("valorBruto", filtro.getValorBrutoMin()),
                 menorOuIgual("valorBruto", filtro.getValorBrutoMax()),
                 maiorOuIgual("retencao", filtro.getRetencaoMin()),

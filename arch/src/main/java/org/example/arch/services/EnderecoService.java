@@ -1,7 +1,11 @@
 package org.example.arch.services;
 
 import lombok.AllArgsConstructor;
-import org.example.arch.dtos.endereco.*;
+import org.example.arch.dtos.endereco.EnderecoFiltro;
+import org.example.arch.dtos.endereco.EnderecoRequest;
+import org.example.arch.dtos.endereco.EnderecoResponse;
+import org.example.arch.dtos.endereco.EnderecoResumeResponse;
+import org.example.arch.dtos.endereco.EnderecoUpdateRequest;
 import org.example.arch.entities.Endereco;
 import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.EnderecoMapper;

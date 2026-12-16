@@ -4,9 +4,6 @@ import lombok.Getter;
 import lombok.Setter;
 
 import org.example.arch.enums.Categoria;
-import org.example.arch.enums.TipoDocumento;
-
-import java.time.LocalDate;
 
 @Getter
 @Setter
