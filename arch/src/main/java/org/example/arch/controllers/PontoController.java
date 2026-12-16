@@ -2,11 +2,7 @@ package org.example.arch.controllers;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-
-import org.example.arch.dtos.ponto.PontoRequest;
-import org.example.arch.dtos.ponto.PontoResponse;
-import org.example.arch.dtos.ponto.PontoResumeResponse;
-import org.example.arch.dtos.ponto.PontoUpdateRequest;
+import org.example.arch.dtos.ponto.*;
 import org.example.arch.services.PontoService;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
@@ -48,9 +44,9 @@ public class PontoController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<PontoResumeResponse>> buscarTodos(
+    public ResponseEntity<Page<PontoResumeResponse>> buscarTodos(@ParameterObject PontoFiltro filtro,
             @ParameterObject Pageable pageable) {
-        return ResponseEntity.ok(service.buscarTodos(pageable));
+        return ResponseEntity.ok(service.buscarTodos(filtro, pageable));
     }
 
     @GetMapping("/{id}")

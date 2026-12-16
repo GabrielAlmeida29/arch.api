@@ -1,11 +1,7 @@
 package org.example.arch.services;
 
 import lombok.RequiredArgsConstructor;
-
-import org.example.arch.dtos.ponto.PontoRequest;
-import org.example.arch.dtos.ponto.PontoResponse;
-import org.example.arch.dtos.ponto.PontoResumeResponse;
-import org.example.arch.dtos.ponto.PontoUpdateRequest;
+import org.example.arch.dtos.ponto.*;
 import org.example.arch.entities.Ponto;
 import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.PontoMapper;
@@ -51,8 +47,8 @@ public class PontoService {
         repository.deleteById(id);
     }
 
-    public Page<PontoResumeResponse> buscarTodos(Pageable pageable) {
-        return repository.findAll(pageable).map(mapper::toResumeDto);
+    public Page<PontoResumeResponse> buscarTodos(PontoFiltro filtro, Pageable pageable) {
+        return repository.findAll(PontoSpageable).map(mapper::toResumeDto);
     }
 
     public PontoResponse buscarPorId(Long id) {
