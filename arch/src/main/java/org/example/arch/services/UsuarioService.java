@@ -1,15 +1,12 @@
 package org.example.arch.services;
 
 import lombok.RequiredArgsConstructor;
-
-import org.example.arch.dtos.usuario.UsuarioRequest;
-import org.example.arch.dtos.usuario.UsuarioResponse;
-import org.example.arch.dtos.usuario.UsuarioResumeResponse;
-import org.example.arch.dtos.usuario.UsuarioUpdateRequest;
+import org.example.arch.dtos.usuario.*;
 import org.example.arch.entities.Usuario;
 import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.UsuarioMapper;
 import org.example.arch.repositories.UserRepository;
+import org.example.arch.specifications.UsuarioSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -39,8 +36,8 @@ public class UsuarioService {
         repository.deleteById(id);
     }
 
-    public Page<UsuarioResumeResponse> buscarTodos(Pageable pageable) {
-        return repository.findAll(pageable).map(mapper::toResumeDto);
+    public Page<UsuarioResumeResponse> buscarTodos(UsuarioFiltro filtro, Pageable pageable) {
+        return repository.findAll(UsuarioSpecification.comFiltro(filtro),pageable).map(mapper::toResumeDto);
     }
 
     public UsuarioResponse buscarPorId(Long id) {

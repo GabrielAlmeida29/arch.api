@@ -3,12 +3,9 @@ package org.example.arch.controllers;
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
-
-import org.example.arch.dtos.usuario.UsuarioRequest;
-import org.example.arch.dtos.usuario.UsuarioResponse;
-import org.example.arch.dtos.usuario.UsuarioResumeResponse;
-import org.example.arch.dtos.usuario.UsuarioUpdateRequest;
+import org.example.arch.dtos.usuario.*;
 import org.example.arch.services.UsuarioService;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -48,8 +45,9 @@ public class UsuarioController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<UsuarioResumeResponse>> buscarTodos(Pageable pageable) {
-        return ResponseEntity.ok(service.buscarTodos(pageable));
+    public ResponseEntity<Page<UsuarioResumeResponse>> buscarTodos(@ParameterObject UsuarioFiltro filtro,
+            @ParameterObject Pageable pageable) {
+        return ResponseEntity.ok(service.buscarTodos(filtro, pageable));
     }
 
     @GetMapping("/{id}")
