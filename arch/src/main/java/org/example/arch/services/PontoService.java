@@ -7,6 +7,7 @@ import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.PontoMapper;
 import org.example.arch.repositories.EspecificadorRepository;
 import org.example.arch.repositories.PontoRepository;
+import org.example.arch.specifications.PontoSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -48,7 +49,7 @@ public class PontoService {
     }
 
     public Page<PontoResumeResponse> buscarTodos(PontoFiltro filtro, Pageable pageable) {
-        return repository.findAll(PontoSpageable).map(mapper::toResumeDto);
+        return repository.findAll(PontoSpecification.comFiltro(filtro), pageable).map(mapper::toResumeDto);
     }
 
     public PontoResponse buscarPorId(Long id) {
