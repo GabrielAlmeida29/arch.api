@@ -3,11 +3,7 @@ package org.example.arch.controllers;
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
-
-import org.example.arch.dtos.gerente.GerenteRequest;
-import org.example.arch.dtos.gerente.GerenteResponse;
-import org.example.arch.dtos.gerente.GerenteResumeResponse;
-import org.example.arch.dtos.gerente.GerenteUpdateRequest;
+import org.example.arch.dtos.gerente.*;
 import org.example.arch.services.GerenteService;
 import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
@@ -49,9 +45,9 @@ public class GerenteController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<GerenteResumeResponse>> buscarTodos(
+    public ResponseEntity<Page<GerenteResumeResponse>> buscarTodos(@ParameterObject GerenteFiltro filtro,
             @ParameterObject Pageable pageable) {
-        return ResponseEntity.ok(service.buscarTodos(pageable));
+        return ResponseEntity.ok(service.buscarTodos(filtro, pageable));
     }
 
     @GetMapping("/{id}")

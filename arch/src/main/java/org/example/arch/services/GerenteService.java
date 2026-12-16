@@ -1,17 +1,14 @@
 package org.example.arch.services;
 
 import lombok.RequiredArgsConstructor;
-
-import org.example.arch.dtos.gerente.GerenteRequest;
-import org.example.arch.dtos.gerente.GerenteResponse;
-import org.example.arch.dtos.gerente.GerenteResumeResponse;
-import org.example.arch.dtos.gerente.GerenteUpdateRequest;
+import org.example.arch.dtos.gerente.*;
 import org.example.arch.entities.Gerente;
 import org.example.arch.entities.Loja;
 import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.GerenteMapper;
 import org.example.arch.repositories.GerenteRepository;
 import org.example.arch.repositories.LojaRepository;
+import org.example.arch.specifications.GerenteSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -52,8 +49,8 @@ public class GerenteService {
         repository.deleteById(id);
     }
 
-    public Page<GerenteResumeResponse> buscarTodos(Pageable pageable) {
-        return repository.findAll(pageable).map(mapper::toResumeDto);
+    public Page<GerenteResumeResponse> buscarTodos(GerenteFiltro filtro, Pageable pageable) {
+        return repository.findAll(GerenteSpecification.comFiltro(filtro), pageable).map(mapper::toResumeDto);
     }
 
     public GerenteResponse buscarPorId(Long id) {
