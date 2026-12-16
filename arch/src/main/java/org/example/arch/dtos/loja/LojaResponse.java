@@ -11,5 +11,5 @@ public class LojaResponse {
     private String cnpj;
     private String email;
     private Long enderecoId;
-    private boolean status;
+    private boolean ativo;
 }

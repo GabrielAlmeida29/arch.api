@@ -8,5 +8,5 @@ import lombok.Setter;
 public class LojaResumeResponse {
     private String nome;
     private String cnpj;
-    private boolean status;
+    private boolean ativo;
 }

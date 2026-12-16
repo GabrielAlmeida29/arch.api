@@ -1,16 +1,13 @@
 package org.example.arch.services;
 
 import lombok.AllArgsConstructor;
-
-import org.example.arch.dtos.loja.LojaRequest;
-import org.example.arch.dtos.loja.LojaResponse;
-import org.example.arch.dtos.loja.LojaResumeResponse;
-import org.example.arch.dtos.loja.LojaUpdateRequest;
+import org.example.arch.dtos.loja.*;
 import org.example.arch.entities.Loja;
 import org.example.arch.handler.exceptions.RecursoNaoEncontradoException;
 import org.example.arch.mappers.LojaMapper;
 import org.example.arch.repositories.EnderecoRepository;
 import org.example.arch.repositories.LojaRepository;
+import org.example.arch.specifications.LojaSpecification;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -53,8 +50,8 @@ public class LojaService {
         repository.delete(loja);
     }
 
-    public Page<LojaResumeResponse> buscarTodos(Pageable pageable) {
-        return repository.findAll(pageable).map(mapper::toResumeDto);
+    public Page<LojaResumeResponse> buscarTodos(LojaFiltro filtro, Pageable pageable) {
+        return repository.findAll(LojaSpecification.comFiltro(filtro), pageable).map(mapper::toResumeDto);
     }
 
     public LojaResponse buscarPorId(Long id) {

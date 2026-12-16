@@ -3,12 +3,9 @@ package org.example.arch.controllers;
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
-
-import org.example.arch.dtos.loja.LojaRequest;
-import org.example.arch.dtos.loja.LojaResponse;
-import org.example.arch.dtos.loja.LojaResumeResponse;
-import org.example.arch.dtos.loja.LojaUpdateRequest;
+import org.example.arch.dtos.loja.*;
 import org.example.arch.services.LojaService;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
@@ -49,8 +46,9 @@ public class LojaController {
     }
 
     @GetMapping
-    public ResponseEntity<Page<LojaResumeResponse>> buscarTodos(Pageable pageable) {
-        return ResponseEntity.ok(service.buscarTodos(pageable));
+    public ResponseEntity<Page<LojaResumeResponse>> buscarTodos(@ParameterObject LojaFiltro filtro,
+            @ParameterObject Pageable pageable) {
+        return ResponseEntity.ok(service.buscarTodos(filtro, pageable));
     }
 
     @GetMapping("/{id}")

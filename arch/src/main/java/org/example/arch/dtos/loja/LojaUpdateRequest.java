@@ -19,5 +19,5 @@ public class LojaUpdateRequest {
 
     @Positive private Long enderecoId;
 
-    private boolean status;
+    private boolean ativo;
 }

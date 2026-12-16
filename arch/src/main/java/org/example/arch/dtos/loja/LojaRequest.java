@@ -20,5 +20,5 @@ public class LojaRequest {
 
     @NotNull @Positive private Long enderecoId;
 
-    private boolean status;
+    private boolean ativo;
 }
