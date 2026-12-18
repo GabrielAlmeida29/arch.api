@@ -35,7 +35,7 @@ public interface LojaRepository extends JpaRepository<Loja, Long>{
                       @Param("nome") String nome,
                       @Param("cnpj") String cnpj,
                       @Param("email") String email,
-                      @Param("ativo") Boolean ativo,
+                      @Param("status") Boolean status,
                       @Param("enderecoId") Long enderecoId,
                       Pageable pageable);
 
