@@ -5,9 +5,7 @@ server:
 
 spring:
   config:
-    import:
-      - optional:file:./.env[.properties]
-      - optional:file:./arch/.env[.properties]
+    import: optional:file:./.env[.properties]
   application:
     name: arch
   datasource:
