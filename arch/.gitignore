@@ -32,5 +32,8 @@ build/
 ### VS Code ###
 .vscode/
 
-### H2 database files ###
+### Local environment and database files ###
+.env
+.env.*
+!.env.example
 /data/

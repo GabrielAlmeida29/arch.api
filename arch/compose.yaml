@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: arch-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: archdb
+      POSTGRES_USER: arch
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - arch-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U arch -d archdb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  arch-postgres-data:
