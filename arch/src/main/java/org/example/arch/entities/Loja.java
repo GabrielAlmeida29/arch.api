@@ -40,7 +40,7 @@ public class Loja {
     @JoinColumn(name = "endereco_id")
     private Endereco endereco;
 
-    @Column private boolean status;
+    @Column private boolean ativo;
 
     @OneToMany(mappedBy = "loja")
     private List<Contrato> contratos;

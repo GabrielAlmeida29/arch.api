@@ -51,7 +51,16 @@ public class LojaService {
     }
 
     public Page<LojaResumeResponse> buscarTodos(LojaFiltro filtro, Pageable pageable) {
-        return repository.findAll(LojaSpecification.comFiltro(filtro), pageable).map(mapper::toResumeDto);
+        return repository
+                .buscar(
+                        filtro.getId(),
+                        filtro.getNome(),
+                        filtro.getCnpj(),
+                        filtro.getEmail(),
+                        filtro.getAtivo(),
+                        filtro.getEnderecoId(),
+                        pageable)
+                .map(mapper::toResumeDto);
     }
 
     public LojaResponse buscarPorId(Long id) {

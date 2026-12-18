@@ -2,6 +2,9 @@ package org.example.arch.dtos.loja;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.example.arch.entities.Contrato;
+
+import java.util.List;
 
 @Getter
 @Setter
