@@ -19,5 +19,5 @@ public class EnderecoUpdateRequest {
 
     @NotBlank @Size(min = 2, max = 2) @Pattern(regexp = "^[A-Z]{2}$") private String uf;
 
-    @NotBlank private String cep;
+    @NotBlank @Size(min = 8, max = 8) @Pattern(regexp = "^[0-9]{8}$") private String cep;
 }
