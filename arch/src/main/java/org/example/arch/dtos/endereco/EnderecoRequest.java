@@ -1,6 +1,8 @@
 package org.example.arch.dtos.endereco;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -14,4 +16,6 @@ public class EnderecoRequest {
     @NotBlank private String numero;
 
     @NotBlank private String cidade;
+
+    @NotBlank @Size(min = 2, max = 2) @Pattern(regexp = "^[A-Z]{2}$") private String uf;
 }

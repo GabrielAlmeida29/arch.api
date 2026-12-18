@@ -1,11 +1,6 @@
 package org.example.arch.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.JoinTable;
-import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
-
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -22,7 +17,11 @@ import java.util.List;
 public class Gerente extends Usuario {
 
     @ManyToMany
-    @JoinTable(name = "tb_gerente_loja")
+    @JoinTable(
+            name = "tb_gerente_loja",
+            joinColumns = @JoinColumn(name = "gerente_id"),
+            inverseJoinColumns = @JoinColumn(name = "loja_id")
+    )
     private List<Loja> lojas;
 
     @OneToMany(mappedBy = "gerente")

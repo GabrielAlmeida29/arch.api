@@ -44,6 +44,4 @@ public class Especificador extends Usuario {
     @OneToMany(mappedBy = "especificador")
     private List<Contrato> contratos;
 
-    @OneToMany(mappedBy = "especificador")
-    private List<Ponto> saldo;
 }

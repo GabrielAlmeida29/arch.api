@@ -7,6 +7,7 @@ import org.springframework.data.jpa.domain.Specification;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Locale;
 
 public class ContratoSpecification {
 
@@ -40,10 +41,11 @@ public class ContratoSpecification {
                 cb.lessThanOrEqualTo(root.<LocalDate>get(campo), fim);
     }
 
-    private static Specification<Contrato> numeroPedido(Integer numeroPedido){
-        if (numeroPedido == null) return Specification.unrestricted();
+    private static Specification<Contrato> numeroPedido(String numeroPedido) {
+        if (numeroPedido == null || numeroPedido.isBlank()) return Specification.unrestricted();
+        String pedidoNormalizado = numeroPedido.toLowerCase(Locale.ROOT);
         return (root, query, cb) ->
-                cb.equal(root.get("numeroPedido"), numeroPedido);
+                cb.equal(cb.lower(root.<String>get("numeroPedido")), pedidoNormalizado);
     }
 
     private static Specification<Contrato> lojaId(Long lojaId){

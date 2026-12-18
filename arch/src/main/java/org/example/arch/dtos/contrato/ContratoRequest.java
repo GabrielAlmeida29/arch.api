@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
+import jakarta.validation.constraints.Size;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -21,7 +22,7 @@ public class ContratoRequest {
 
     @PastOrPresent private LocalDate dataVenda;
 
-    @NotNull @Positive private int numeroPedido;
+    @Size(max = 50) private String numeroPedido;
 
     @NotNull @Positive private Long lojaId;
 

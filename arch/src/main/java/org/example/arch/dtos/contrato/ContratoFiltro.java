@@ -29,7 +29,7 @@ public class ContratoFiltro {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate dataVendaFim;
 
-    private Integer numeroPedido;
+    private String numeroPedido;
 
     private Long lojaId;
 

@@ -10,6 +10,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 import lombok.AllArgsConstructor;
@@ -43,7 +44,7 @@ public class Contrato {
 
     @Column private LocalDate dataVenda;
 
-    @Column private int numeroPedido;
+    @Column(length = 50) private String numeroPedido;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "loja_id", nullable = false)
@@ -65,4 +66,7 @@ public class Contrato {
     @Column private LocalDateTime ultimaAlteracao;
 
     @Column private LocalDateTime dataAprovacao;
+
+    @OneToOne(mappedBy = "contrato", fetch = FetchType.LAZY)
+    private LotePontos lotePontos;
 }

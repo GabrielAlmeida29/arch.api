@@ -6,6 +6,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -30,7 +32,9 @@ public class Endereco {
 
     @Column private String cidade;
 
-    @Column private String uf;
+    @JdbcTypeCode(SqlTypes.CHAR)
+    @Column(length = 2, nullable = false, columnDefinition = "CHAR(2)")
+    private String uf;
 
     @Column private String cep;
 }

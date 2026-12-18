@@ -17,7 +17,7 @@ public class ContratoResponse {
     private BigDecimal retencao;
     private BigDecimal desconto;
     private LocalDate dataVenda;
-    private int numeroPedido;
+    private String numeroPedido;
     private Long lojaId;
     private Long especificadorId;
     private Long gerenteId;

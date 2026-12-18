@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 @Getter
 @Setter
 public class ContratoResumeResponse {
-    private int numeroPedido;
+    private String numeroPedido;
     private Long lojaId;
     private ContratoStatus status;
     private LocalDateTime dataAprovacao;
